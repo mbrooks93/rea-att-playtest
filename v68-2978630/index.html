@@ -116,7 +116,7 @@ body {
 // stores it as three pieces and stores the game data under another name.
 // This wraps the browser's fetch so the engine still finds both.
 (function () {
-	const WASM_PARTS = ['w0.wasm', 'w1.wasm', 'w2.wasm'];
+	const WASM_PARTS = ['../engine/4.7.2/w0.wasm', '../engine/4.7.2/w1.wasm', '../engine/4.7.2/w2.wasm'];
 	const realFetch = window.fetch.bind(window);
 	window.fetch = function (resource, init) {
 		const url = typeof resource === 'string' ? resource : (resource && resource.url) || '';
