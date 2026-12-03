@@ -3,298 +3,1056 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>React or Attack 2 — Versions</title>
+  <title>React or Attack 2 — Versions (1–113)</title>
   <style>
     * { box-sizing: border-box; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: #e9e5db; color: #3b2413; margin: 0; padding: 24px 16px 48px; }
-    main { max-width: 720px; margin: 0 auto; }
-    h1 { margin: 0 0 6px; font-size: 1.8rem; }
-    .sub { color: #7c5a36; margin: 0 0 24px; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #e9e5db; color: #3b2413; margin: 0; padding: 24px 16px 56px; }
+    main { max-width: 780px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.85rem; }
+    .sub { color: #7c5a36; margin: 0 0 22px; line-height: 1.45; }
     .card { background: #fbefcf; border: 2px solid #c08a3e; border-bottom-width: 6px; border-radius: 12px; padding: 16px; margin-bottom: 18px; display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
     .shots { display: flex; gap: 8px; }
-    .shots img { width: 110px; border-radius: 8px; border: 2px solid #c08a3e; display: block; }
+    .shots img { width: 120px; border-radius: 8px; border: 2px solid #c08a3e; display: block; }
     .info { flex: 1; min-width: 220px; }
-    .ver { font-size: 1.25rem; font-weight: 800; margin: 0 0 4px; }
+    .ver { font-size: 1.25rem; font-weight: 800; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge { font-size: 0.78rem; font-weight: 700; background: #26803a; color: #fff6dc; padding: 2px 8px; border-radius: 999px; }
     .date { color: #7c5a36; font-size: 0.9rem; margin: 0 0 10px; }
-    .desc { margin: 0 0 14px; line-height: 1.45; }
+    .code { color: #7c5a36; text-decoration: underline; }
+    .desc { margin: 0 0 12px; line-height: 1.45; }
     .btn { display: inline-block; background: #26803a; color: #fff6dc; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 8px; border-bottom: 4px solid #154a21; }
     .btn:active { transform: translateY(2px); }
+    .side-note { margin-top: 32px; padding-top: 16px; border-top: 1px solid #cbb692; font-size: 0.9rem; color: #7c5a36; line-height: 1.5; }
+    .side-note a { color: #3b2413; }
   </style>
 </head>
 <body>
   <main>
     <h1>React or Attack 2: Versions</h1>
-    <p class="sub">Newest first. Bookmark <a href="./" style="color:#26803a;font-weight:700;">the main link</a> to always open the latest version.</p>
+    <p class="sub">113 versions so far, newest first &mdash; one unbroken whole-number sequence, each with its main-screen picture. Bookmark <a href="./" style="color:#26803a;font-weight:700;">the main link</a> to always open the latest version (Version 113).</p>
 
-    <section class="card">
-      <div class="shots">
-        <a href="v68-1a4f380/"><img src="v68-1a4f380/preview.jpg" alt="Latest full-game 1a4f380 (V1 default)"></a>
-        <a href="v68-1a4f380/"><img src="v68-1a4f380/preview_v2.jpg" alt="Latest full-game 1a4f380 (V2 Watchtower Horizon Vista 1)"></a>
-      </div>
+    <section class="card" id="v113">
+      <div class="shots"><a href="v113/"><img src="screenshots/v113.jpg" alt="Version 113 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Slice 33B: 5-Life Campaign, Course-5 Rival Stomp, Horizon Vista &amp; Phase 16b/17c Art (<code>1a4f380</code>)</div>
-        <div class="date">2 December 2026</div>
-        <p class="desc">5-Life Campaign Staging (<code>D249</code>), Watchtower Horizon Vista (<code>D245</code>), Lab &sect;1.2 retune, and Art V2 Phase 16b Wave A + Phase 17 merge on <code>origin/full-game</code> (991/991 tests + <code>BALANCE SIM: OK</code> + <code>SMOKE E2E: OK</code>, V1 still default boot, zero save migration on <code>GameSave</code> v5, shared Godot 4.7.2 engine): <strong>5-Life Campaign Staging:</strong> swapped <strong>Song Hut</strong> (<code>65B/5P</code>) ahead of <strong>Religious Building</strong> (<code>85B/6P</code>) into Building #5, added 5 data-driven campaign chapters, hard-gated Life 1 <strong>Rival Village Stomp</strong> at <strong>Course 5</strong> (<code>+8 base + 4 Mastery = +12 ST</code>, Courses 3&ndash;4 Tower foreshadowing, <code>11:27&ndash;12:43</code> in sim), gated <strong>World 2 Raids</strong> on Life 2 (Life 1 Sealed Raid Arch; legacy bypass), and gated the <strong>5-Pedestal Clay Shelf</strong> on Life 3 while keeping Sculptor #9, Relic Codex &amp; Painter #10 open in Life 2 (legacy bypass). <strong>Watchtower Horizon Vista:</strong> 5-milestone zero-balance discovery strip on <code>TowerBody</code> (Wall Lv 3, 5, 9; Spire F5, F10) with Phase 17c sculpted <em>Savanna River</em> diorama in V2. <strong>Phase 16b Wave A V2 Art:</strong> wired 4-stage weak-point cracks + shatter, Three-Mouthed Totem Boss, Surge active chip + 4-frame trickle ribbon, and Sealed Raid Arch behind the Admin V2 switch. <strong>Lab &sect;1.2 Retune:</strong> Clay Sifter R1&ndash;R3 rare scaling (<code>+55/+60/+65%</code>) and Spire T2 coloured-brick prices (<code>per_step = 4</code>).</p>
-        <a class="btn" href="v68-1a4f380/">Play latest (1a4f380)</a>
+        <div class="ver">Version 113 <span class="badge">Latest</span></div>
+        <div class="date">3 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/d9b329e"><code>d9b329e</code></a></div>
+        <p class="desc">5-Life Campaign Staging (D249: Song Hut in slot 5, Course-5 Rival Stomp, Life 2 Raid and Life 3 Shelf gates), Watchtower Horizon Vista (D245), Lab section 1.2 retune, Art V2 Phase 16b/17c merge, and unified Version 1-113 numbering (D265). (Formerly Slice 33B.)</p>
+        <a class="btn" href="v113/">Play version 113</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-ed920b7/"><img src="v68-ed920b7/preview.jpg" alt="Latest full-game ed920b7 (V1 default)"></a>
-        <a href="v68-ed920b7/"><img src="v68-ed920b7/preview_v2.jpg" alt="Latest full-game ed920b7 (V2 Painter / Alchemist Gold Vial)"></a>
-      </div>
+    <section class="card" id="v112">
+      <div class="shots"><a href="v112/"><img src="screenshots/v112.jpg" alt="Version 112 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Slice 32D: Alchemical Gold Clay Pure Modifiers, Zero Unlock Gates &amp; Phase 16b Gold Vial/Sheen (<code>ed920b7</code>)</div>
-        <div class="date">2 December 2026</div>
-        <p class="desc">Option B+C Resource Rework Part 4 (<code>D240</code> — Option B+C COMPLETE!) on <code>origin/full-game</code> (978/978 tests + <code>BALANCE SIM: OK</code> + <code>SMOKE E2E: OK</code>, V1 still default boot, zero save migration on <code>GameSave</code> v5, shared Godot 4.7.2 engine): <strong>Zero Gold Unlock Gates:</strong> removed <code>gold_clay</code> from Sculptor Pedestal 5, Rare Figurine Commissions, and Lv 2 &rarr; 3 Re-Fire while keeping optional Real Metal Knife (<code>2G</code>) and Permanent Obsidian Soul-Carvings (<code>1G</code>). <strong>Deliberate Alchemical Distillation:</strong> retuned Yellow, Purple &amp; Green distillations to <code>1G</code> base (<code>2G</code> with Sun-Sluice Trough, <code>3G</code> gilded). <strong>4 Pure-Modifier Gold Sinks:</strong> Lv 10 Gilded Masterwork lowered to <code>3G</code> (<code>1.50&times;</code>); Permanent Alchemical Bust Glaze upgraded to <code>1G + 1 Coloured Brick &rarr; 1.25&times;</code> (+25% permanent); NEW <code>1G</code> Tonic Gold Infusion doubles animal duration (<code>15 &rarr; 30</code>) without doubling combat strength; NEW <code>2G</code> Wall Course &amp; Stone Guild Masonry Gilding doubles passive colour traits (cap <code>3/life</code>, respecting <code>8 s</code> Kiln &amp; <code>60 s</code> Pot floors and excluding W2 Combat Pedestal Inlays to protect the <code>&lt;= 1.638&times;</code> ceiling). <strong>Phase 16b V2 Art:</strong> wired sculpted Gold Clay vial &amp; gold-leaf gild sheen behind the Admin V2 switch.</p>
-        <a class="btn" href="v68-ed920b7/">Play latest (ed920b7)</a>
+        <div class="ver">Version 112</div>
+        <div class="date">2 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/ed920b7"><code>ed920b7</code></a></div>
+        <p class="desc">Alchemical Gold Clay pure modifiers only, zero Gold unlock gates, Tonic Gold Infusion, Masonry Gilding and V2 Gold vial/sheen (D240). (Formerly Slice 32D.)</p>
+        <a class="btn" href="v112/">Play version 112</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-1cda42f/"><img src="v68-1cda42f/preview.jpg" alt="Latest full-game 1cda42f (V1 default)"></a>
-        <a href="v68-1cda42f/"><img src="v68-1cda42f/preview_v2.jpg" alt="Latest full-game 1cda42f (V2 Clay Sifter &amp; Press)"></a>
-      </div>
+    <section class="card" id="v111">
+      <div class="shots"><a href="v111/"><img src="screenshots/v111.jpg" alt="Version 111 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Slice 32C: Retire Scraps &rarr; Clay Sifter &amp; Press, Coloured-Brick Gates &amp; Save v5 (<code>1cda42f</code>)</div>
-        <div class="date">2 December 2026</div>
-        <p class="desc">Option B+C Resource Rework Part 3 (<code>D240</code>) on <code>origin/full-game</code> (974/974 tests + <code>BALANCE SIM: OK</code> + <code>SMOKE E2E: OK</code>, V1 still default boot, shared Godot 4.7.2 engine path): <strong>Zero-Scraps Economy &amp; Building #7 Clay Sifter &amp; Press:</strong> retired <code>scraps</code> across the entire game and rebuilt Building #7 (<code>clay_scraps_harvester</code>) as <strong>Clay Sifter &amp; Press</strong> with passive pure-clay sifting (<code>+25%..+55%</code> normal / <code>+50%..+80%</code> rare T2 across Ranks 0–3, plus Rank 2 Kiln Twin-Press <code>+1B</code> every 4th auto-fire), Active Clay Press (<code>2</code> Earth blobs + <code>1P</code> &rarr; <code>+3</code> exact coloured bricks), and Phase 16b V2 miniature + 6-frame interior loop wired under the Admin V2 toggle. <strong>Coloured-Brick Gates Everywhere:</strong> migrated Buildings #8–10, Toolmaker Lv 6–10 (<code>upgrade_colour_splits</code>), Harden Edge, Stone Guild moulds, Sculptor Pedestals 4–5 / Re-Fire / Basalt Drummer / Earth-brick rerolls, Painter Gold Sluices &amp; Yard Pets, Waterwheel 5 parts (incl. Clay-Sift Hammer), and Clay Spire <code>floor_colour_bands</code> / contraptions / rocket fuel onto explicit coloured bricks. <strong><code>GameSave</code> v4 &rarr; v5 Migration:</strong> converts held legacy <code>scraps</code> generously at <code>ceil(scraps / 20)</code> into Gray bricks while preserving all colours, Wall courses, Gold Clay, and permanent progress.</p>
-        <a class="btn" href="v68-1cda42f/">Play latest (1cda42f)</a>
+        <div class="ver">Version 111</div>
+        <div class="date">2 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/1cda42f"><code>1cda42f</code></a></div>
+        <p class="desc">Retired scraps across the game, rebuilt Building #7 as Clay Sifter &amp; Press, migrated gates to coloured bricks and upgraded GameSave v4 → v5 (D240). (Formerly Slice 32C.)</p>
+        <a class="btn" href="v111/">Play version 111</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-d52c86a/"><img src="v68-d52c86a/preview.jpg" alt="Latest full-game d52c86a (V1 default)"></a>
-        <a href="v68-d52c86a/"><img src="v68-d52c86a/preview_v2.jpg" alt="Latest full-game d52c86a (V2 brick colour rail)"></a>
-      </div>
+    <section class="card" id="v110">
+      <div class="shots"><a href="v110/"><img src="screenshots/v110.jpg" alt="Version 110 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Slice 32B: Explicit Coloured Bricks, Brick Rail, Kiln Firing Wells &amp; Visible Brick Continuity (<code>d52c86a</code>)</div>
-        <div class="date">2 December 2026</div>
-        <p class="desc">Option B+C Resource Rework Part 2 (<code>D240</code>) on <code>origin/full-game</code> (982/982 tests + <code>BALANCE SIM: OK</code> + <code>SMOKE E2E: OK</code>, V1 still default boot, additive v4 save): <strong>Explicit Per-Colour <code>BrickTally</code>:</strong> tracks bricks across all 10 natural clays; generic spends draw strictly from Earth bricks (Brown/Gray/White), keeping T2/W2 rare bricks protected. <strong>WorksStrip Brick Colour Rail &amp; Kiln Firing Wells:</strong> carved-wood colour dot rail above <code>+1 Brick</code> (hidden until 2+ colours discovered; left-aligned over the bottom-left tile in V2 so the centre gate fight stays unobstructed) + sculpted thumbprint colour wells below the Kiln mouth lip (<code>Auto</code> never burns protected rares; explicit colours fire exact coloured bricks). <strong>Wall Accent Rule &amp; Collapsed Coloured Sinks:</strong> Wall Keystones bake directly into coloured brick courses (<code>0</code> extra blobs; <code>1</code> rare brick + <code>N-1</code> Earth bricks accents a course, including 4 new World-2 traits: Cobalt Waterwheel, Ember Kiln, Obsidian Raid, Quartz Morphic Echo capped at 45%); Masonry Crafts, Pedestal Inlays &amp; Religious Pure Tributes now spend explicit coloured bricks. <strong>Visible Colour Continuity:</strong> every brick stack, Wall band, Fight Wall Chronicle stripe, Building masonry trim &amp; room wash/cornice, and Spire floor paints in the exact clay colour that built it.</p>
-        <a class="btn" href="v68-d52c86a/">Play latest (d52c86a)</a>
+        <div class="ver">Version 110</div>
+        <div class="date">2 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/d52c86a"><code>d52c86a</code></a></div>
+        <p class="desc">Explicit per-colour BrickTally, WorksStrip brick colour rail, Kiln thumbprint colour wells, Wall Accent rule and visible brick colour continuity (D240). (Formerly Slice 32B.)</p>
+        <a class="btn" href="v110/">Play version 110</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-ecc0740/"><img src="v68-ecc0740/preview.jpg" alt="Latest full-game ecc0740 (V1 default)"></a>
-        <a href="v68-ecc0740/"><img src="v68-ecc0740/preview_v2.jpg" alt="Latest full-game ecc0740 (V2 Phase 16)"></a>
-      </div>
+    <section class="card" id="v109">
+      <div class="shots"><a href="v109/"><img src="screenshots/v109.jpg" alt="Version 109 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Art Assets V2 Phase 16 Merge: Wada Palette Pass, Pure-Black Silhouettes &amp; Waves A–C (<code>ecc0740</code>)</div>
-        <div class="date">2 December 2026</div>
-        <p class="desc">Merged <code>origin/art-assets-v2-phase16</code> (<code>6401f16</code>) cleanly into <code>full-game</code> (977/977 tests + <code>ART V2 PIPELINE: OK</code> + <code>STORE CLAY PICTURES: OK</code> + <code>SMOKE E2E: OK</code>, V1 still default boot): <strong>Phase 16a:</strong> pure-black locked hillside building silhouettes in V2 + Wada palette pass on backdrops/marbles/Spire + <code>--v2=on</code> screenshot flag; <strong>Phase 16b (Wave A):</strong> weak-point cracks &amp; shatter burst, Three-Mouthed Totem Boss + lossless masks, active Surge trickle ribbon + chip, Gold Clay vial + gild sheen, and Clay Sifter &amp; Press miniature + 6-frame loop; <strong>Phase 16c (Wave B):</strong> neutral tintable Wall-to-Spire foundation (5 course bands) &amp; tiling Spire floor, 4 contraptions, Sky Rocket + 3-frame flame, sealed/open Raid arch; <strong>Phase 16d (Wave C Babel):</strong> <code>babel.json</code> manifest, 8 Great Dissolution frames, 32-rune Cuneiform atlas + glyph map, wet tablet + stylus frames, 4 Rosetta tablets, 4 Law seals + rack, Capstone + gilded glow, Babel Boss + masks, and True Ending diorama (all behind Admin D238 V2 switch, ready to wire in Slices 32B–33D).</p>
-        <a class="btn" href="v68-ecc0740/">Play latest (ecc0740)</a>
+        <div class="ver">Version 109</div>
+        <div class="date">2 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/ecc0740"><code>ecc0740</code></a></div>
+        <p class="desc">Art V2 Phase 16 merge: Wada palette pass, pure-black locked hillside silhouettes and Waves A–C sculpted art (cracks, Totem Boss, Sifter, Spire, Tower of Babel). (Formerly Art Phase 16.)</p>
+        <a class="btn" href="v109/">Play version 109</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-7e4652e/"><img src="v68-7e4652e/preview.jpg" alt="Latest full-game 7e4652e"></a>
-      </div>
+    <section class="card" id="v108">
+      <div class="shots"><a href="v108/"><img src="screenshots/v108.jpg" alt="Version 108 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Slice 32A: Shared 10-Colour Palette, Explicit Per-Colour Blobs &amp; Top HUD Colour Pills (<code>7e4652e</code>)</div>
-        <div class="date">1 December 2026</div>
-        <p class="desc">Latest from <code>origin/full-game</code> (961/961 tests + Balance Sim OK: First Stick <code>13.6 s</code>, First Rifle <code>+2 s</code> vs pooled + Smoke E2E OK): <strong>Option B+C Resource Rework Part 1 (D240):</strong> creates shared <code>game/balance/clay_palette.json</code> locked 1:1 with Art Chat's 10 natural clay hexes + Gold sheen; enforces strict per-colour whole blobs (<code>blobs_of(c)</code>, <code>earth_blobs()</code>, <code>spend_earth_blobs()</code> — zero cross-colour remainder pooling, Earth pure-weapon double-count guard, and truthful <code>NextGoal</code> progress); reorders the opening 8 savanna beasts to <strong>4 Brown</strong> (<code>boar → bear → stag → wolverine</code>) then <strong>2 Gray</strong> (<code>wolf → aurochs</code>) then <strong>2 White</strong> (<code>lynx → owl</code>) so First Brown Blob lands cleanly on Beast #4 (<code>13.6 s</code>); updates <code>ClayTray</code> to show &amp; squash strictly the active beast's single colour; and adds progressive colour-coded clay pills inside <code>%ClayNumber</code>'s fixed <code>151 px</code> box (Brown only on seconds 0–14, Gray &amp; White popping in on discovery, compact Row 2 for T2/W2 clays).</p>
-        <a class="btn" href="v68-7e4652e/">Play latest (7e4652e)</a>
+        <div class="ver">Version 108</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/7e4652e"><code>7e4652e</code></a></div>
+        <p class="desc">Shared 10-colour clay_palette.json, strict per-colour whole blobs, 4-Brown savanna beast opening order and progressive Top HUD colour pills (D240). (Formerly Slice 32A.)</p>
+        <a class="btn" href="v108/">Play version 108</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-691810c/"><img src="v68-691810c/preview.jpg" alt="Latest full-game 691810c"></a>
-      </div>
+    <section class="card" id="v107">
+      <div class="shots"><a href="v107/"><img src="screenshots/v107.jpg" alt="Version 107 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Slice 33A: Cozy Idle, Boss-Only 120 BPM Rhythm &amp; Active 4× Spring Surge Drip (<code>691810c</code>)</div>
-        <div class="date">1 December 2026</div>
-        <p class="desc">Latest from <code>origin/full-game</code> (958/958 tests + Balance Sim bit-for-bit invariant + Sound Bench 0.16 ms + Smoke E2E OK): <strong>Cozy Idle Normal Play (D248):</strong> retires everyday normal-animal <code>2×/3×</code> beat streaks, continuous <code>AttackStick</code> beat glint, and <code>ON BEAT! / GROOVE</code> badges so normal play stays 100% relaxed (Step-1 <code>TAP!</code> pulse preserved). <strong>Boss &amp; Totem 120 BPM Spotlight:</strong> moves all Boss rhythm numbers into <code>weapons.json</code> <code>"boss_rhythm"</code> and lifts Beat-4 Boss/Totem Weak-Point Crits to <code>5.0%</code> Boss max HP capped at <code>1.25 s</code> village DPS (floor <code>6</code> hits, <code>1.26×–1.62×</code> punchier Boss TTK; Raid <code>rhythm_wire_edge</code> preserved). <strong>Active 4× Spring Surge Trickle:</strong> banks <code>+3 s</code> per cracked Kiln Geode, <code>+5 s</code> per Boss/Totem kill, and <code>+8 s</code> per cleared World 2 Raid wave (capped at <code>360 s</code>), with a procedural turquoise/gold trickle cue on <code>%SurgeButton</code> and <code>+Ns Surge</code> readout in <code>KilnBody</code>.</p>
-        <a class="btn" href="v68-691810c/">Play latest (691810c)</a>
+        <div class="ver">Version 107</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/691810c"><code>691810c</code></a></div>
+        <p class="desc">Cozy Idle normal play (retired everyday beat-streak pressure), Boss-Only 120 BPM Weak-Point Crits and active 4× Spring Surge trickle (D248). (Formerly Slice 33A.)</p>
+        <a class="btn" href="v107/">Play version 107</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-2978630/"><img src="v68-2978630/preview.jpg" alt="Latest full-game 2978630"></a>
-      </div>
+    <section class="card" id="v106">
+      <div class="shots"><a href="v106/"><img src="screenshots/v106.jpg" alt="Version 106 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Slice 33 (Build X-Ray, Shelf Kits &amp; Save Backup) + Art V2 Phase 15b/15c (<code>2978630</code>)</div>
-        <div class="date">1 December 2026</div>
-        <p class="desc">Latest from <code>origin/full-game</code> (956/956 tests + Balance Sim bit-for-bit invariant + Sound Bench 0.16 ms + Art V2 Pipeline OK + Smoke E2E OK): <strong>Slice 33 (Option A):</strong> <strong>Sculptor Synergy X-Ray &amp; 3-Slot Preset Kits</strong> (live Balatro axis flow, ordering warnings, 1-tap <code>Auto-Order</code>, glaze gem &amp; inlay rim badges on pedestals, and 3 rebirth-persistent Kits), <strong>Village War Room</strong> (3-tab <code>VillageChroniclePanel</code>: <code>Ledger | DPS X-Ray | Raid Log</code> with horizontal weapon DPS bars, multiplier stack, live production rates, and 5-run World 2 Raid history + <code>Log</code> jump in <code>RaidView</code>), <strong>Portable Clipboard Save Backup</strong> (<code>RA2SAVE1:</code> SHA-256 export &amp; 2-tap Preview/Restore in <code>AccountPanel</code>), and data-driven held-stock counts on <strong>Painter Glaze</strong> buttons. <strong>Merged Art Assets V2 Phase 15b + 15c (<code>b2950ad</code>, behind <code>D238</code> Admin V2 toggle):</strong> 2×5 carved oak marble <code>ClayTray</code>, golden-cream <code>GoalLine</code>, seamless sky-feathered terraced hillside + sculpted <code>gate_courtyard</code>, embossed square <code>+1 Brick</code> &amp; <code>Wall Lv</code> corner tiles (with compact <code>+5/Max</code> bulk pills), sunlit Clay Armory room + 3D wooden slat crates + green clay price coins + carved-oak filter crossbeam, <code>0.62×</code> Concept A Fight gatehouse (hiding legacy palisade &amp; V2 bottom AdminBar), and sculpted clay Quarry stone tablets.</p>
-        <a class="btn" href="v68-2978630/">Play latest (2978630)</a>
+        <div class="ver">Version 106</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/2978630"><code>2978630</code></a></div>
+        <p class="desc">Sculptor Synergy X-Ray and 3 Preset Kits, 3-tab Village War Room (Ledger / DPS X-Ray / Raid Log), portable RA2SAVE1: clipboard backup and Art V2 Phase 15b/15c all-clay polish. (Formerly Slice 33.)</p>
+        <a class="btn" href="v106/">Play version 106</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-00f1ad4/"><img src="v68-00f1ad4/preview.jpg" alt="Latest full-game 00f1ad4"></a>
-      </div>
+    <section class="card" id="v105">
+      <div class="shots"><a href="v105/"><img src="screenshots/v105.jpg" alt="Version 105 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Slice 32 (Callout 2 Tactile Building Toys &amp; Raid/Tuning Guardrails) (<code>00f1ad4</code>)</div>
-        <div class="date">1 December 2026</div>
-        <p class="desc">Latest from <code>origin/full-game</code> (953/953 tests + Balance Sim bit-for-bit invariant + Sound Bench 0.16 ms + Smoke E2E OK): <strong>Callout 2 Tactile Building Toys (active-only, zero offline firing):</strong> <strong>Kiln Geodes</strong> (waiting geode every 8 online auto-bricks or Steam Quench, 3 tactile crack taps for bricks/scraps/rotating pure clay), <strong>Tower Scouting</strong> (Signal Beacon: <code>2B/90s</code> Mineral Crust lure pre-Stone Guild or <code>1P/120s</code> chosen <code>green/yellow/purple</code> Rare Beast lure post-Stone Guild preserved across Bosses + free <code>45s</code> Watchtower Ambush Volley, preserving <code>TowerBody.DARK_SHAPE</code>), and <strong>Toolmaker Lv 5 &amp; Lv 10 9-Class Perks</strong> (<code>1.15×</code> base Harden Edge + 18 signature weapon-class perks across all 9 classes). <strong>Bundled 5-Item Tuning &amp; World 2 Raid Guardrails:</strong> Wind Bellows (<code>220B/6P/700S</code>, <code>-15%</code> Rocket fuel, <code>1.5×</code> speed), Spire Morphic Sky Echo (<code>15%</code> floor + Rocket bonus up to <code>55%</code>), Idol <code>starting_clarity_cap: 12</code>, World 2 Raid fourth-root W1 DPS compression + once-per-Life <code>8 ST / 4 Gold</code> bounty cap (Rare Clays stay farmable every run) + tight Tactic/Cushion caps, and 120 BPM <code>3×</code> Groove at Streak 5+ with Boss-only Beat-4 Weak-Point Crit scaling.</p>
-        <a class="btn" href="v68-00f1ad4/">Play latest (00f1ad4)</a>
+        <div class="ver">Version 105</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/00f1ad4"><code>00f1ad4</code></a></div>
+        <p class="desc">Tactile Building Toys (Kiln Geodes, Tower Signal Beacon and Ambush Volley, Toolmaker Lv 5/10 9-Class Perks) and World 2 Raid / Boss tuning guardrails. (Formerly Slice 32.)</p>
+        <a class="btn" href="v105/">Play version 105</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-03f3ac3/"><img src="v68-03f3ac3/preview.jpg" alt="Latest full-game 03f3ac3"></a>
-      </div>
+    <section class="card" id="v104">
+      <div class="shots"><a href="v104/"><img src="screenshots/v104.jpg" alt="Version 104 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Art Assets V2 Phase 15 Merge + Slice 31 (<code>03f3ac3</code>)</div>
-        <div class="date">1 December 2026</div>
-        <p class="desc">Latest from <code>origin/full-game</code> (947/947 tests + Balance Sim bit-for-bit invariant + Sound Bench 0.16 ms + Art V2 Pipeline OK + Smoke E2E OK): merges <strong>Art Assets V2 Phase 15</strong> (<code>a49273f</code>) cleanly on top of Slice 31. <strong>Unconditional boot splash:</strong> 60 fps shader-driven PlayClaytion Moving Logo V2 (<code>logo_a2_1</code> + lossless reveal map, preserving splash audio skip fade and fade-out tap pass-through). <strong>Behind the <code>D238</code> Admin Updated Art V2 toggle:</strong> full-bleed sky/terracotta clay shell, Option B 10-cup carved wood <code>ClayTray</code>, icon-only clay utility chips + ochre clay <code>Settings</code> slab, inline docked <code>Page.QUARRY</code>, <code>0.74×</code> zoomed-out Fight camera with clayified Rival button, connected Concept A Hillside Village with outside-the-wall <code>MiniGateFight</code> (tap to zoom to Fight; feeds Slice 31 ballistic clay arcs) + compact corner <code>+1/+5/Max</code> Brick &amp; <code>Raise Wall</code> slabs, and 3-column dark-walnut <code>WeaponArmoryGrid</code> wooden crates preserving bulk buy quantities, <code>D81</code> Sheathe/Solo mixer pills, and scroll-safe whole-crate taps. Art V1 remains the default gameplay look.</p>
-        <a class="btn" href="v68-03f3ac3/">Play latest (03f3ac3)</a>
+        <div class="ver">Version 104</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/03f3ac3"><code>03f3ac3</code></a></div>
+        <p class="desc">Art V2 Phase 15 merge: PlayClaytion Moving Logo V2 60 fps shader splash, full-bleed clay shell, wood ClayTray, outside-the-wall MiniGateFight and 3-column wooden Armory crates (D238). (Formerly Art Phase 15.)</p>
+        <a class="btn" href="v104/">Play version 104</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-d8e4c7e/"><img src="v68-d8e4c7e/preview.jpg" alt="Latest full-game d8e4c7e"></a>
-      </div>
+    <section class="card" id="v103">
+      <div class="shots"><a href="v103/"><img src="screenshots/v103.jpg" alt="Version 103 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Slice 31 ("Big Fat Slice": Visceral Rhythm Fight, Roguelite Raid &amp; Staged Drama) (<code>d8e4c7e</code>)</div>
-        <div class="date">1 December 2026</div>
-        <p class="desc">Latest from <code>origin/full-game</code> (943/943 tests + Balance Sim bit-for-bit invariant + Sound Bench 0.16 ms + Art V2 Pipeline OK + Smoke E2E OK): <strong>Callout 1 (Visceral Fight):</strong> 120 BPM on-beat ATTACK rhythm streaks with pentatonic audio climb &amp; wire beat glint, 4th-beat Boss/Totem Weak-Point Crack Crits (<code>4×+</code> shatter), 9 distinct weapon-class impact VFX, micro hit-stop, and shaded ballistic clay arcs flying straight up to the Clay Counter; <strong>Callout 3 (World 2 Raid Overhaul):</strong> 6 build-mutating Synergy Tactics (<code>Overkill Spillover</code>, <code>4th-Beat Volley</code>, <code>Rhythm Wire Edge</code>, <code>Blood-Clay Gamble</code>, <code>Masonry Cascade</code>, <code>Tempered Bastion</code>), Boss Wave 5 Cash-Out vs. Double-Down &amp; Wave 6 Victory → Overtime Waves 7–10, plus a full animated siege diorama (marching villagers, crumbling 3-biome fortresses, incoming counter-volleys, Bastion Shield, Boss Weak-Point, Victory Collapse Burst); <strong>Callout 5 (Progression Drama):</strong> live 3-beat Fight-yard Rival Village Stomp invasion, non-blocking kinetic Era &amp; Milestone banners (+ rare clay shimmer freeze), and auto-retiring Step-1/Step-2 first-60-seconds visual hooks.</p>
-        <a class="btn" href="v68-d8e4c7e/">Play latest (d8e4c7e)</a>
+        <div class="ver">Version 103</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/d8e4c7e"><code>d8e4c7e</code></a></div>
+        <p class="desc">&quot;Big Fat&quot; combat and raid overhaul: 120 BPM Rhythm ATTACK and Weak-Point Crits, 6 Raid Synergy Tactics and Overtime Waves 7–10, live Rival Village Stomp invasion and Era banners. (Formerly Slice 31.)</p>
+        <a class="btn" href="v103/">Play version 103</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-d686b11/"><img src="v68-d686b11/preview.jpg" alt="Latest full-game d686b11"></a>
-      </div>
+    <section class="card" id="v102">
+      <div class="shots"><a href="v102/"><img src="screenshots/v102.jpg" alt="Version 102 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Slices 26–30 Legit-Playable Polish &amp; Ship Gate (<code>d686b11</code>)</div>
-        <div class="date">1 December 2026</div>
-        <p class="desc">Latest from <code>origin/full-game</code> (936/936 tests + Balance Sim bit-for-bit invariant + Sound Bench 0.16 ms + Art V2 Pipeline OK + Smoke E2E OK): Slice 26 mobile Haptics &amp; bulk buying (<code>×1 / ×5 / ×10 / Step</code> weapons, <code>+5 / Max</code> bricks &amp; pots); Slice 27 smart-jump GoalLine, live BuildingPage resource strip, calm action pips &amp; How Clay Works help guide; Slice 28 Welcome Back card with one-tap <code>Activate 4x Surge</code>, Mobile Settings drawer (Music/SFX sliders, Haptics, Reduced Shake, 2-tap Start Over), and <code>D81</code> audio-only Weapon Sheathe/Solo mixer; Slice 29 live plain-pixel animated <code>RaidStageCanvas</code>, Rebirth summary card, and 120 ST Living Spirit celebration; Slice 30 z-index Back-stack unwind, Village Chronicle stats panel, 24-case multi-aspect portrait QA, and Day-1→Day-7 Cold-Stranger Ship Gate.</p>
-        <a class="btn" href="v68-d686b11/">Play latest (d686b11)</a>
+        <div class="ver">Version 102</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/d686b11"><code>d686b11</code></a></div>
+        <p class="desc">Z-index Back-stack unwind, VillageChroniclePanel lifetime stats, 24-case multi-aspect portrait QA and Cold-Stranger Ship Gate. (Formerly Slice 30; bundled in v98–v102.)</p>
+        <a class="btn" href="v102/">Play version 102</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-ec32591/"><img src="v68-ec32591/preview.jpg" alt="Latest full-game ec32591"></a>
-      </div>
+    <section class="card" id="v101">
+      <div class="shots"><a href="v101/"><img src="screenshots/v101.jpg" alt="Version 101 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Slices 22–25 (Fight Juice, Deep Raid, Dynamic Action-Button UX) &amp; Art Phase 14 (<code>ec32591</code>)</div>
-        <div class="date">1 December 2026</div>
-        <p class="desc">Latest from <code>origin/full-game</code> (918/918 tests + Balance Sim bit-for-bit invariant + Sound Bench 0.16 ms + Art V2 Pipeline OK + Smoke E2E OK): Slice 22 tactile fight juice (wire-cut clay crumbs, count-step thumb pips &amp; cheers, octave-up kill harmonic, Living Wall Chronicle, 10th-round Three-Mouthed Totem boss); Slice 23 native Android PGS v2 Kotlin bridge; Slice 24 World 2 Raid Depth (3 rotating Rival Biomes, Boss Waves 5 &amp; 10, 10-Wave Deep Raid); Slice 25 dynamic action-button payoffs &amp; <code>Raise Wall (Lv N)</code> + Phase A deprecation cleanup; and Art Assets V2 Phase 14 (3-stage brick-built terraced hillside village, 10 resculpted building miniatures, 5 embossed terracotta clay bottom menu tiles behind the <code>D238</code> Admin V2 toggle).</p>
-        <a class="btn" href="v68-ec32591/">Play latest (ec32591)</a>
+        <div class="ver">Version 101</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/b6aded2"><code>b6aded2</code></a></div>
+        <p class="desc">Live plain-pixel animated RaidStageCanvas, RebirthSummaryPanel and 120 ST Living Spirit celebration card. (Formerly Slice 29; bundled in v98–v102.)</p>
+        <a class="btn" href="v101/">Play version 101</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-77ca72b/"><img src="v68-77ca72b/preview.jpg" alt="Latest full-game 77ca72b"></a>
-      </div>
+    <section class="card" id="v100">
+      <div class="shots"><a href="v100/"><img src="screenshots/v100.jpg" alt="Version 100 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Mobile Touch Scroll Fix, Slice 21A Cloud Save, Audio Pass v4 &amp; Art Phase 13 (<code>77ca72b</code>)</div>
-        <div class="date">1 December 2026</div>
-        <p class="desc">Latest from <code>origin/full-game</code> (907/907 tests + Sound Bench 0.16 ms + Smoke E2E OK): fixed mobile touch drag-scrolling across Weapons &amp; all 16 ScrollContainers; Slice 21 Part A optional Google Play Games account &amp; offline-first cloud save foundation (Privacy → Account &amp; Cloud Save); Audio Pass v4 (PlayClaytion splash stinger + Slice 20 Spire SFX &amp; <code>&amp;"spire"</code> trim); and Art Assets V2 Phase 13 (Kiln/Harvester/Tower 6-frame stop-motion loops + Stone Guild/Song Hut/Painter room interiors behind the <code>D238</code> Admin V2 toggle).</p>
-        <a class="btn" href="v68-77ca72b/">Play latest (77ca72b)</a>
+        <div class="ver">Version 100</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/787fa2c"><code>787fa2c</code></a></div>
+        <p class="desc">Joyful Day-2 WelcomeBackPanel, Mobile SettingsPanel drawer and D81 per-weapon Sheathe/Solo audio mixer. (Formerly Slice 28; bundled in v98–v102.)</p>
+        <a class="btn" href="v100/">Play version 100</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-67edcd0/"><img src="v68-67edcd0/preview.jpg" alt="Latest full-game 67edcd0"></a>
-      </div>
+    <section class="card" id="v99">
+      <div class="shots"><a href="v99/"><img src="screenshots/v99.jpg" alt="Version 99 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — PlayClaytion Splash, Phase 11 &amp; 12 V2 Art (Admin-Gated) &amp; Closed Testing Way 1 (<code>67edcd0</code>)</div>
-        <div class="date">1 December 2026</div>
-        <p class="desc">Latest from <code>origin/full-game</code> (894/894 tests + smoke E2E OK): PlayClaytion 16-frame stop-motion startup splash (tap to skip); Art Assets V1 default with V1 Toolmaker finish summaries fixed; Updated Art Assets V2 (Phase 10 C2/C3 cast + Phase 11 Hybrid 4-stage Quarry, chunky CoilNumber/borders, Waterwheel/Surge/W2 props + Phase 12 5 Spire Sky Bands &amp; Rival Fortress banner) live-toggled behind Admin inside <code>+Resources</code> (secret 7-tap Privacy heading PIN <code>7429</code>); immediate Surge speed save.</p>
-        <a class="btn" href="v68-67edcd0/">Play latest (67edcd0)</a>
+        <div class="ver">Version 99</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/80bb0e5"><code>80bb0e5</code></a></div>
+        <p class="desc">Smart-jump GoalLine, live BuildingPage resource strip, calm action pips and &quot;How Clay Works&quot; help guide. (Formerly Slice 27; bundled in v98–v102.)</p>
+        <a class="btn" href="v99/">Play version 99</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-fc54aab-store/"><img src="v68-fc54aab-store/preview.jpg" alt="Store-gate test fc54aab"></a>
-      </div>
+    <section class="card" id="v98">
+      <div class="shots"><a href="v98/"><img src="screenshots/v98.jpg" alt="Version 98 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Store-Gate Test (Class A Release Mode) — <code>fc54aab</code></div>
-        <div class="date">30 November 2026</div>
-        <p class="desc">Same <code>fc54aab</code> build exported with <code>playtest</code> OFF so Admin starts hidden (just like the Android Closed Testing <code>.aab</code>). Boots in Art V1 with no Admin Bar or <code>+Resources</code>; open <strong>Privacy</strong>, tap the <strong>Privacy</strong> heading 7 times, and enter PIN <code>7429</code> to unlock Admin &amp; toggle Updated Art V2.</p>
-        <a class="btn" href="v68-fc54aab-store/">Test store gate (fc54aab)</a>
+        <div class="ver">Version 98</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/a4a9ada"><code>a4a9ada</code></a></div>
+        <p class="desc">Mobile Haptics, ×1/×5/×10/Step bulk weapon buying and +5/Max bulk brick and pot crafting. (Formerly Slice 26; bundled in v98–v102.)</p>
+        <a class="btn" href="v98/">Play version 98</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-fc54aab/"><img src="v68-fc54aab/preview.jpg" alt="Latest full-game fc54aab"></a>
-      </div>
+    <section class="card" id="v97">
+      <div class="shots"><a href="v97/"><img src="screenshots/v97.jpg" alt="Version 97 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Latest Full-Game — Phase 10, Slices 18–20 &amp; V1-Default / Admin-Gated V2 (<code>fc54aab</code>)</div>
-        <div class="date">30 November 2026</div>
-        <p class="desc">Latest from <code>origin/full-game</code>: Art Assets V1 shown by default with Updated Art V2 (Phase 10 C2/C3 cast, villagers &amp; crimson ATTACK slab) gated behind the Admin toggle inside <code>+Resources</code> (plus secret 7-tap Privacy heading PIN <code>7429</code> for Closed Testing); Slices 18–20 (Micro-Juice, Cold-Start KPI &amp; save migration audit, Climbing Clay Spire + Sky-Rockets); and Sound Thread audio headroom fixes.</p>
-        <a class="btn" href="v68-fc54aab/">Play latest (fc54aab)</a>
+        <div class="ver">Version 97</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/ec32591"><code>ec32591</code></a></div>
+        <p class="desc">Raise Wall (Lv N) and dynamic action-button payoffs (D239), Phase A deprecation cleanup and Art V2 Phase 14 terraced hillside village. (Formerly Slice 25; bundled in v94–v97.)</p>
+        <a class="btn" href="v97/">Play version 97</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-e79f45d/"><img src="v68-e79f45d/preview.jpg" alt="Full-game e79f45d"></a>
-      </div>
+    <section class="card" id="v96">
+      <div class="shots"><a href="v96/"><img src="screenshots/v96.jpg" alt="Version 96 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Full-Game — Slices 15–16, Audio Pass v2 &amp; Real V2 PoC v3 (<code>e79f45d</code>)</div>
-        <div class="date">30 November 2026</div>
-        <p class="desc">From <code>origin/full-game</code>: Audio Pass v2 (phone mix, fixed Good/Bad evolution voices, beat-synced Song Hut &amp; 8 forest animal calls), Slice 15 cleanup &amp; 5-beat <code>StarterGuide</code> onboarding, 10-token Sculptor <code>RelicTray</code>, forward-order 18-weapon T1 curve &amp; W2 clay protection, plus the <strong>Real V2 PoC v3</strong> launcher inside <code>+Resources</code> (6 tabletop worlds, Kiln/Pot interiors, Quarry strata, 8 beasts with tint masks, 6 weapons).</p>
-        <a class="btn" href="v68-e79f45d/">Play e79f45d</a>
+        <div class="ver">Version 96</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/a8a0e8b"><code>a8a0e8b</code></a></div>
+        <p class="desc">World 2 Raid depth: 3 rotating Rival Biomes, Boss Waves 5 and 10, and opt-in 10-Wave Deep Raid (D208, D211). (Formerly Slice 24; bundled in v94–v97.)</p>
+        <a class="btn" href="v96/">Play version 96</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68-3f007b8/"><img src="v68-3f007b8/preview.jpg" alt="Full-game 3f007b8"></a>
-      </div>
+    <section class="card" id="v95">
+      <div class="shots"><a href="v95/"><img src="screenshots/v95.jpg" alt="Version 95 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Full-Game — Slices 10–14 &amp; Art V2 Phases 7–9 (<code>3f007b8</code>)</div>
-        <div class="date">30 November 2026</div>
-        <p class="desc">From <code>origin/full-game</code>: F2 Walled Town Gatehouse fight arena, Clay Mountain &amp; Natural Clay Quarries (M2/Q1+Q2), 9 weapon classes + 10 resculpted &amp; 5 signature weapons, Roll &amp; Augment weapon customization, Consolidated Relics &amp; Achievements (R3), and Slice 14 holistic economy rebalance.</p>
-        <a class="btn" href="v68-3f007b8/">Play 3f007b8</a>
+        <div class="ver">Version 95</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/ae7b4d7"><code>ae7b4d7</code></a></div>
+        <p class="desc">Native Android Play Games Services v2 Kotlin bridge .aar, EditorExportPlugin and dual-mode CI (D236). (Formerly Slice 23 / 21B; bundled in v94–v97.)</p>
+        <a class="btn" href="v95/">Play version 95</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v68/"><img src="v68/preview.jpg" alt="Version 68 full-game overnight"></a>
-      </div>
+    <section class="card" id="v94">
+      <div class="shots"><a href="v94/"><img src="screenshots/v94.jpg" alt="Version 94 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Version 68 — Overnight Full-Game (<code>6c954c5</code>)</div>
-        <div class="date">30 November 2026</div>
-        <p class="desc">Latest from <code>origin/full-game</code>: Art Assets V2 (Walled-In Clay Town, sculpted clay UI, modular villager rig, squishy clay combat) + Steps 1–6 (One Evolving Idol prestige, Stone Guild Tier 2 gate &amp; 4 moulds, Sculptor 5-pedestal shelf, Natural Clay Colours &amp; 3 Tier 2 pure weapons, Painter/Alchemist &amp; Gold Clay/Yard Pets, Song Hut Calling Horn &amp; Standing Stone Bait Beat).</p>
+        <div class="ver">Version 94</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/139f08c"><code>139f08c</code></a></div>
+        <p class="desc">Tactile fight juice (wire-cut crumbs, count-step pips and cheers, kill harmonic), Living Wall Chronicle and 10th-round Three-Mouthed Totem Boss (D122). (Formerly Slice 22; bundled in v94–v97.)</p>
+        <a class="btn" href="v94/">Play version 94</a>
+      </div>
+    </section>
+    <section class="card" id="v93">
+      <div class="shots"><a href="v93/"><img src="screenshots/v93.jpg" alt="Version 93 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 93</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/77ca72b"><code>77ca72b</code></a></div>
+        <p class="desc">Google Play Games Cloud Save foundation (D236), mobile touch drag-scroll fix, Audio Pass v4 and Art V2 Phase 13 6-frame stop-motion building loops. (Formerly Slice 21A.)</p>
+        <a class="btn" href="v93/">Play version 93</a>
+      </div>
+    </section>
+    <section class="card" id="v92">
+      <div class="shots"><a href="v92/"><img src="screenshots/v92.jpg" alt="Version 92 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 92</div>
+        <div class="date">1 December 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/67edcd0"><code>67edcd0</code></a></div>
+        <p class="desc">PlayClaytion 16-frame stop-motion startup splash and Art V2 Phases 11–12 Hybrid 4-stage Quarry, chunky CoilNumber and 5 Spire Sky Bands (D235, D238). (Formerly Art Phases 11–12.)</p>
+        <a class="btn" href="v92/">Play version 92</a>
+      </div>
+    </section>
+    <section class="card" id="v91">
+      <div class="shots"><a href="v91/"><img src="screenshots/v91.jpg" alt="Version 91 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 91</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/fc54aab"><code>fc54aab</code></a></div>
+        <p class="desc">Climbing Clay Spire (5 Sky Bands, 4 contraptions, Baked-Clay Sky-Rockets), Closed Testing PIN 7429 (D237) and Art V1 default / Admin-gated V2 (D238). (Formerly Slice 20; bundled in v85–v91.)</p>
+        <a class="btn" href="v91/">Play version 91</a>
+      </div>
+    </section>
+    <section class="card" id="v90">
+      <div class="shots"><a href="v90/"><img src="screenshots/v90.jpg" alt="Version 90 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 90</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/88a2ff9"><code>88a2ff9</code></a></div>
+        <p class="desc">30-minute Cold-Start KPI gate, 7-fixture save migration audit and Android export trim. (Formerly Slice 19; bundled in v85–v91.)</p>
+        <a class="btn" href="v90/">Play version 90</a>
+      </div>
+    </section>
+    <section class="card" id="v89">
+      <div class="shots"><a href="v89/"><img src="screenshots/v89.jpg" alt="Version 89 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 89</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/7fbd026"><code>7fbd026</code></a></div>
+        <p class="desc">Art V2 Phase 10 C2/C3 Play-Clay cast and Fight HUD, Micro-Juice Pass (pedestal sparks, pure-clay tints, Knife/Club SFX) and headless Chrome smoke_e2e. (Formerly Slice 18; bundled in v85–v91.)</p>
+        <a class="btn" href="v89/">Play version 89</a>
+      </div>
+    </section>
+    <section class="card" id="v88">
+      <div class="shots"><a href="v88/"><img src="screenshots/v88.jpg" alt="Version 88 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 88</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/7773737"><code>7773737</code></a></div>
+        <p class="desc">World 2 pure-colour cross-pillar synergies (blue/orange/black/pink clays, D234) and Audio Pass v3 page-aware soundscape. (Formerly Slice 17D; bundled in v85–v91.)</p>
+        <a class="btn" href="v88/">Play version 88</a>
+      </div>
+    </section>
+    <section class="card" id="v87">
+      <div class="shots"><a href="v87/"><img src="screenshots/v87.jpg" alt="Version 87 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 87</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/bf267c1"><code>bf267c1</code></a></div>
+        <p class="desc">Savanna Spring Waterwheel and 4-Peg Clay Cogboard (D233) on the Pot page. (Formerly Slice 17C; bundled in v85–v91.)</p>
+        <a class="btn" href="v87/">Play version 87</a>
+      </div>
+    </section>
+    <section class="card" id="v86">
+      <div class="shots"><a href="v86/"><img src="screenshots/v86.jpg" alt="Version 86 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 86</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/c174bbf"><code>c174bbf</code></a></div>
+        <p class="desc">Banked Offline 1×/2×/4× Spring Surge Jar and pitch-locked 120 BPM audio guardrails (D232). (Formerly Slice 17B; bundled in v85–v91.)</p>
+        <a class="btn" href="v86/">Play version 86</a>
+      </div>
+    </section>
+    <section class="card" id="v85">
+      <div class="shots"><a href="v85/"><img src="screenshots/v85.jpg" alt="Version 85 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 85</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/c84c3a6"><code>c84c3a6</code></a></div>
+        <p class="desc">Pure Spiritual Morphic Resonance (D231): past-life Wall, Building and Cog echoes replace physical item carry-over on Rebirth. (Formerly Slice 17A; bundled in v85–v91.)</p>
+        <a class="btn" href="v85/">Play version 85</a>
+      </div>
+    </section>
+    <section class="card" id="v84">
+      <div class="shots"><a href="v84/"><img src="screenshots/v84.jpg" alt="Version 84 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 84</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/e79f45d"><code>e79f45d</code></a></div>
+        <p class="desc">Audio Pass v2 (phone mix, Good/Bad species voices, beat-synced Song Hut, 8 forest calls), Real V2 PoC launcher and forward-order 18-weapon curve tightening. (Formerly Slice 16; bundled in v83–v84.)</p>
+        <a class="btn" href="v84/">Play version 84</a>
+      </div>
+    </section>
+    <section class="card" id="v83">
+      <div class="shots"><a href="v83/"><img src="screenshots/v83.jpg" alt="Version 83 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 83</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/b6eb50f"><code>b6eb50f</code></a></div>
+        <p class="desc">Play-test layout cleanup, 5-beat StarterGuide onboarding and Art V2 Phase 9b 10-token RelicTray. (Formerly Slice 15; bundled in v83–v84.)</p>
+        <a class="btn" href="v83/">Play version 83</a>
+      </div>
+    </section>
+    <section class="card" id="v82">
+      <div class="shots"><a href="v82/"><img src="screenshots/v82.jpg" alt="Version 82 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 82</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/3f007b8"><code>3f007b8</code></a></div>
+        <p class="desc">Holistic multi-life economy rebalance, 3 parody-safe cultural summon motifs (D223) and Art V2 Phases 8–9 Walled Town Gatehouse Fight arena, Stepped Mountain and Quarry Strata. (Formerly Slice 14; bundled in v75–v82.)</p>
+        <a class="btn" href="v82/">Play version 82</a>
+      </div>
+    </section>
+    <section class="card" id="v81">
+      <div class="shots"><a href="v81/"><img src="screenshots/v81.jpg" alt="Version 81 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 81</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/93b55d0"><code>93b55d0</code></a></div>
+        <p class="desc">Consolidated Relics, Achievements and Shelf Bust Lore (&quot;Relics of the Old People&quot;, D225). (Formerly Slice 13; bundled in v75–v82.)</p>
+        <a class="btn" href="v81/">Play version 81</a>
+      </div>
+    </section>
+    <section class="card" id="v80">
+      <div class="shots"><a href="v80/"><img src="screenshots/v80.jpg" alt="Version 80 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 80</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/e9cb27e"><code>e9cb27e</code></a></div>
+        <p class="desc">Weapon visual and stat customization (&quot;Roll &amp; Augment&quot;, D168, D224). (Formerly Slice 12; bundled in v75–v82.)</p>
+        <a class="btn" href="v80/">Play version 80</a>
+      </div>
+    </section>
+    <section class="card" id="v79">
+      <div class="shots"><a href="v79/"><img src="screenshots/v79.jpg" alt="Version 79 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 79</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/4b677a5"><code>4b677a5</code></a></div>
+        <p class="desc">Nine Weapon Classes, 5 signature clay weapons (Big Squishing Club, Noose, Clay Bomb, War Horn, Real Metal Knife, D224) and Art V2 Phase 7 turntables. (Formerly Slice 11; bundled in v75–v82.)</p>
+        <a class="btn" href="v79/">Play version 79</a>
+      </div>
+    </section>
+    <section class="card" id="v78">
+      <div class="shots"><a href="v78/"><img src="screenshots/v78.jpg" alt="Version 78 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 78</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/159d0f1"><code>159d0f1</code></a></div>
+        <p class="desc">Visual Clay Mountain and Natural Clay Quarries (D227). (Formerly Slice 10; bundled in v75–v82.)</p>
+        <a class="btn" href="v78/">Play version 78</a>
+      </div>
+    </section>
+    <section class="card" id="v77">
+      <div class="shots"><a href="v77/"><img src="screenshots/v77.jpg" alt="Version 77 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 77</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/3e495e3"><code>3e495e3</code></a></div>
+        <p class="desc">First Forced Rebirth Stomp (D226), Good/Bad Dual-Path Species Evolution (D222) and Art V2 Phase 6 Idol Sanctuary and Familiars. (Formerly Slice 9; bundled in v75–v82.)</p>
+        <a class="btn" href="v77/">Play version 77</a>
+      </div>
+    </section>
+    <section class="card" id="v76">
+      <div class="shots"><a href="v76/"><img src="screenshots/v76.jpg" alt="Version 76 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 76</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/80da1b8"><code>80da1b8</code></a></div>
+        <p class="desc">World 2 (&quot;Attack&quot;) escalating raid runs, between-wave Field Shop, World 1 Cushions and sculpted raid art (D208, D211, D229). (Formerly Slice 8; bundled in v75–v82.)</p>
+        <a class="btn" href="v76/">Play version 76</a>
+      </div>
+    </section>
+    <section class="card" id="v75">
+      <div class="shots"><a href="v75/"><img src="screenshots/v75.jpg" alt="Version 75 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 75</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/1061468"><code>1061468</code></a></div>
+        <p class="desc">Sculpted 2D Clay Art Wave 1 (30 props: Yard Pets, Boss Melds, Idol stages, Shelf figurines) and the +Resources Admin Stash (D228). (Formerly Slice 7; bundled in v75–v82.)</p>
+        <a class="btn" href="v75/">Play version 75</a>
+      </div>
+    </section>
+    <section class="card" id="v74">
+      <div class="shots"><a href="v74/"><img src="screenshots/v74.jpg" alt="Version 74 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 74</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/6c954c5"><code>6c954c5</code></a></div>
+        <p class="desc">Song Hut (&quot;Calling Horn + Standing Stone&quot;), 32-step Bait Beat audio, boss summoning and Boss Clay Melds on VillagerRig (D221, D223), completing all 10 World 1 buildings. (Formerly Step 6 / Slice 6; bundled in v68–v74.)</p>
+        <a class="btn" href="v74/">Play version 74</a>
+      </div>
+    </section>
+    <section class="card" id="v73">
+      <div class="shots"><a href="v73/"><img src="screenshots/v73.jpg" alt="Version 73 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 73</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/72566b8"><code>72566b8</code></a></div>
+        <p class="desc">Painter / Alchemist, Gold Clay sluicing, 6 Animal-Count Pure Tonics, 6 Clay Yard Pets, Pure Glaze Coats and Lv 10 Gilded Masterwork (D213, D218, D219). (Formerly Step 5 / Slice 5; bundled in v68–v74.)</p>
+        <a class="btn" href="v73/">Play version 73</a>
+      </div>
+    </section>
+    <section class="card" id="v72">
+      <div class="shots"><a href="v72/"><img src="screenshots/v72.jpg" alt="Version 72 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 72</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/4097040"><code>4097040</code></a></div>
+        <p class="desc">Natural Clay Colours (&quot;Never Eat My Rares!&quot;, rare cadence, Mineral Crusts) and 3 Tier 2 pure weapons (jade_blowpipe, ochre_sling, plum_atlatl). (Formerly Step 4 / Slice 4; bundled in v68–v74.)</p>
+        <a class="btn" href="v72/">Play version 72</a>
+      </div>
+    </section>
+    <section class="card" id="v71">
+      <div class="shots"><a href="v71/"><img src="screenshots/v71.jpg" alt="Version 71 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 71</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/4503bed"><code>4503bed</code></a></div>
+        <p class="desc">Clay Crafting Core (Kiln coals and Steam Quench, Wet Slip, Shaping Mastery, Wall Keystones, Harden Edge) and the Stone Guild&#x27;s 4 Carved Stone Moulds. (Formerly Step 3 / Slice 3; bundled in v68–v74.)</p>
+        <a class="btn" href="v71/">Play version 71</a>
+      </div>
+    </section>
+    <section class="card" id="v70">
+      <div class="shots"><a href="v70/"><img src="screenshots/v70.jpg" alt="Version 70 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 70</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/940bc60"><code>940bc60</code></a></div>
+        <p class="desc">Stone Guild Tier 2 gate and the Sculptor&#x27;s permanent 5-pedestal Clay Shelf (D206, D210). (Formerly Step 2 / Slice 2; bundled in v68–v74.)</p>
+        <a class="btn" href="v70/">Play version 70</a>
+      </div>
+    </section>
+    <section class="card" id="v69">
+      <div class="shots"><a href="v69/"><img src="screenshots/v69.jpg" alt="Version 69 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 69</div>
+        <div class="date">30 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/58fdfa9"><code>58fdfa9</code></a></div>
+        <p class="desc">One Evolving Idol reincarnation prestige (D205, D209, D214), water and scraps rebalance, and Art Assets V2 (VillagerRig, squishy clay combat, Walled-In Clay Town). (Formerly Step 1 / Slice 1; bundled in v68–v74.)</p>
+        <a class="btn" href="v69/">Play version 69</a>
+      </div>
+    </section>
+    <section class="card" id="v68">
+      <div class="shots"><a href="v68/"><img src="screenshots/v68.jpg" alt="Version 68 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 68</div>
+        <div class="date">29 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/e73c35a"><code>e73c35a</code></a></div>
+        <p class="desc">Google Play store build prep, in-app Privacy policy, Playclaytion package and the World 2 raid skeleton (D202–D214). (Bundled in the v68–v74 web build.)</p>
         <a class="btn" href="v68/">Play version 68</a>
       </div>
     </section>
-
-    <section class="card">
-      <div class="shots">
-        <a href="v67/"><img src="v67/preview.jpg" alt="Version 67 main page"></a>
-        <a href="v67/"><img src="v67/pot.jpg" alt="Version 67 pot page"></a>
-      </div>
+    <section class="card" id="v67">
+      <div class="shots"><a href="v67/"><img src="screenshots/v67.jpg" alt="Version 67 main screen" loading="lazy"></a></div>
       <div class="info">
-        <div class="ver">Version 67 — Water (Antigravity branch)</div>
-        <div class="date">30 November 2026</div>
-        <p class="desc">Pots start empty and fill with water in 3 minutes in parallel, both during play and while away. Rising pixel water bars inside each pot, cool water-blue Pot plot while filling, green away notice, and Away 10m admin button.</p>
-        <a class="btn" href="v67/">Play v67 (parallel)</a>
+        <div class="ver">Version 67</div>
+        <div class="date">29 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/b7a2eb9"><code>b7a2eb9</code></a></div>
+        <p class="desc">A pot is made empty and fills with water in two minutes, one at a time, even while you are away. Only a full pot counts towards a building. Coming back, the game says how many pots filled.</p>
+        <a class="btn" href="v67/">Play version 67</a>
+      </div>
+    </section>
+    <section class="card" id="v66">
+      <div class="shots"><a href="https://claude.ai/artifact/K543yxGUz4pnUdNBAFi9pM"><img src="screenshots/v66.jpg" alt="Version 66 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 66</div>
+        <div class="date">29 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/8537131"><code>8537131</code></a></div>
+        <p class="desc">The clay scraps harvester gathers scraps: once it is unlocked, each animal flattened leaves a scrap for each of its sizes. The toolmaker&#x27;s upgrade levels 6 to 10 take scraps as well as bricks.</p>
+        <a class="btn" href="https://claude.ai/artifact/K543yxGUz4pnUdNBAFi9pM">Play version 66</a>
+      </div>
+    </section>
+    <section class="card" id="v65">
+      <div class="shots"><a href="https://claude.ai/artifact/3RH7pG1ikddfhUYoXwv2Va"><img src="screenshots/v65.jpg" alt="Version 65 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 65</div>
+        <div class="date">29 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/ebd19c6"><code>ebd19c6</code></a></div>
+        <p class="desc">The toolmaker sells weapon upgrades: ten levels for each kind of weapon, bought with bricks. Each level adds that weapon&#x27;s whole hit again, so level 1 doubles it.</p>
+        <a class="btn" href="https://claude.ai/artifact/3RH7pG1ikddfhUYoXwv2Va">Play version 65</a>
+      </div>
+    </section>
+    <section class="card" id="v64">
+      <div class="shots"><a href="https://claude.ai/artifact/89C6EynYTmqKufDc8dqwWb"><img src="screenshots/v64.jpg" alt="Version 64 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 64</div>
+        <div class="date">28 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/f9dbd26"><code>f9dbd26</code></a></div>
+        <p class="desc">Pots are a resource now: a pot of water, made on the pot&#x27;s page and used up, with bricks, to unlock each building. Pots no longer gather clay while you are away, so time away brings nothing for now.</p>
+        <a class="btn" href="https://claude.ai/artifact/89C6EynYTmqKufDc8dqwWb">Play version 64</a>
+      </div>
+    </section>
+    <section class="card" id="v63">
+      <div class="shots"><a href="https://claude.ai/artifact/Pbb9mTWAM3G9StFZX5r24w"><img src="screenshots/v63.jpg" alt="Version 63 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 63</div>
+        <div class="date">28 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/ffd3962"><code>ffd3962</code></a></div>
+        <p class="desc">On the main page the pot says how many pots there are, the kiln how many bricks it has fired (and glows orange while it has clay to fire), and the tower names the next animal.</p>
+        <a class="btn" href="https://claude.ai/artifact/Pbb9mTWAM3G9StFZX5r24w">Play version 63</a>
+      </div>
+    </section>
+    <section class="card" id="v62">
+      <div class="shots"><a href="https://claude.ai/artifact/KXJrEAoBWhJ5Fw8EYQhkKu"><img src="screenshots/v62.jpg" alt="Version 62 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 62</div>
+        <div class="date">28 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/829ad51"><code>829ad51</code></a></div>
+        <p class="desc">Ready for a real phone: the Back button closes a panel, then goes to the village, then puts the game in the background instead of quitting. The save keeps a backup and is written when the game loses focus. Everything keeps clear of a camera hole. Nothing about how it plays has changed.</p>
+        <a class="btn" href="https://claude.ai/artifact/KXJrEAoBWhJ5Fw8EYQhkKu">Play version 62</a>
+      </div>
+    </section>
+    <section class="card" id="v61">
+      <div class="shots"><a href="https://claude.ai/artifact/Bux7hoYBg2Rp7mdHVYsB3E"><img src="screenshots/v61.jpg" alt="Version 61 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 61</div>
+        <div class="date">28 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/3409d87"><code>3409d87</code></a></div>
+        <p class="desc">The goal line under the number now reaches for the next building. A locked building that is tapped says why it is locked. On a tall phone the buildings keep their shape and the small fight is a little bigger.</p>
+        <a class="btn" href="https://claude.ai/artifact/Bux7hoYBg2Rp7mdHVYsB3E">Play version 61</a>
+      </div>
+    </section>
+    <section class="card" id="v60">
+      <div class="shots"><a href="https://claude.ai/artifact/UTWjgZGiY6SP3dFjoEWE8b"><img src="screenshots/v60.jpg" alt="Version 60 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 60</div>
+        <div class="date">28 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/3b193e6"><code>3b193e6</code></a></div>
+        <p class="desc">The new main page: the village&#x27;s ten buildings, the weapons beside them and the fight shown small underneath, with the menu along the bottom. Buildings unlock in order for bricks and each opens a page of its own. The kiln fires bricks by itself and the tower shows the next animal; the other seven pages are empty for now.</p>
+        <a class="btn" href="https://claude.ai/artifact/UTWjgZGiY6SP3dFjoEWE8b">Play version 60</a>
+      </div>
+    </section>
+    <section class="card" id="v59">
+      <div class="shots"><a href="https://claude.ai/artifact/XwjqPpnNyFE1fcBSgYCwx4"><img src="screenshots/v59.jpg" alt="Version 59 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 59</div>
+        <div class="date">24 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/4aea071"><code>4aea071</code></a></div>
+        <p class="desc">The clay chain, step 3: owning ten of one weapon opens the pot (2 blobs, holds 20 pieces). While you are away the fight stands still and your pots fill at half the village&#x27;s pace; coming back empties them into your clay. This replaces half rate for 8 hours. Pots are plain pixel stand-ins.</p>
+        <a class="btn" href="https://claude.ai/artifact/XwjqPpnNyFE1fcBSgYCwx4">Play version 59</a>
+      </div>
+    </section>
+    <section class="card" id="v58">
+      <div class="shots"><a href="https://claude.ai/artifact/EdnKRu41zj2RogWieTT8jw"><img src="screenshots/v58.jpg" alt="Version 58 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 58</div>
+        <div class="date">12 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/7c7ff54"><code>7c7ff54</code></a></div>
+        <p class="desc">The clay chain, step 2: owning five of one weapon opens the brick (3 blobs) and the wall (10 bricks a course). Each course of wall brings a bigger animal, twice as tough and paying half as much again. Bricks and courses are plain pixel stand-ins.</p>
+        <a class="btn" href="https://claude.ai/artifact/EdnKRu41zj2RogWieTT8jw">Play version 58</a>
+      </div>
+    </section>
+    <section class="card" id="v57">
+      <div class="shots"><a href="https://claude.ai/artifact/8xmb8y3U9jVci7Sfi7dhxR"><img src="screenshots/v57.jpg" alt="Version 57 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 57</div>
+        <div class="date">12 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/7ebac28"><code>7ebac28</code></a></div>
+        <p class="desc">A tray of ten hollows under the big number fills with pieces of clay and squashes into a blob; one line under it names the next goal in animals, such as &quot;Stick: 4 animals away&quot;.</p>
+        <a class="btn" href="https://claude.ai/artifact/8xmb8y3U9jVci7Sfi7dhxR">Play version 57</a>
+      </div>
+    </section>
+    <section class="card" id="v56">
+      <div class="shots"><a href="https://claude.ai/artifact/NGpyWaG3knqsaeFZpCJ2Jr"><img src="screenshots/v56.jpg" alt="Version 56 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 56</div>
+        <div class="date">12 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/9fc64fd"><code>9fc64fd</code></a></div>
+        <p class="desc">The clay chain, step 1: weapons no longer pay clay. Clay comes only from a flattened animal, as pieces; ten pieces are a blob; weapons cost blobs; a press of ATTACK is one hit; the fight runs on every page and the big number is your blobs.</p>
+        <a class="btn" href="https://claude.ai/artifact/NGpyWaG3knqsaeFZpCJ2Jr">Play version 56</a>
+      </div>
+    </section>
+    <section class="card" id="v55">
+      <div class="shots"><a href="https://claude.ai/artifact/2H5TgrQDgyS89mLf9XdLb6"><img src="screenshots/v55.jpg" alt="Version 55 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 55</div>
+        <div class="date">12 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/1b5636f"><code>1b5636f</code></a></div>
+        <p class="desc">The Fight page&#x27;s wooden wall is seen at an angle, as Matt drew it: it runs back to the upper left behind the villagers, and the attacker&#x27;s side is open forest.</p>
+        <a class="btn" href="https://claude.ai/artifact/2H5TgrQDgyS89mLf9XdLb6">Play version 55</a>
+      </div>
+    </section>
+    <section class="card" id="v54">
+      <div class="shots"><a href="https://claude.ai/artifact/NJMApKLXis4PXCH9V1P7fi"><img src="screenshots/v54.jpg" alt="Version 54 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 54</div>
+        <div class="date">12 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/5a2a036"><code>5a2a036</code></a></div>
+        <p class="desc">Merged from the clay figure chat: Matt&#x27;s stone axe is the game&#x27;s axe, an empty rack stands in the village yard, the bear and the aurochs are turned to fit the Fight page, and the owl is squashed flat instead of cut.</p>
+        <a class="btn" href="https://claude.ai/artifact/NJMApKLXis4PXCH9V1P7fi">Play version 54</a>
+      </div>
+    </section>
+    <section class="card" id="v53">
+      <div class="shots"><a href="https://claude.ai/artifact/BbgF1Ka6MjeEHfHmcHpFLU"><img src="screenshots/v53.jpg" alt="Version 53 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 53</div>
+        <div class="date">12 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/9c9606c"><code>9c9606c</code></a></div>
+        <p class="desc">The Fight page: the villagers stand in front of the village&#x27;s wooden wall, the pile of clay is gone from this page (a flattened attacker&#x27;s clay flies up to the big number), and an attacker no longer gets smaller as it is hit.</p>
+        <a class="btn" href="https://claude.ai/artifact/BbgF1Ka6MjeEHfHmcHpFLU">Play version 53</a>
+      </div>
+    </section>
+    <section class="card" id="v52">
+      <div class="shots"><a href="https://claude.ai/artifact/AuPSPvqVd3L1TykMcWDEvW"><img src="screenshots/v52.jpg" alt="Version 52 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 52</div>
+        <div class="date">11 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/f7bfb8d"><code>f7bfb8d</code></a></div>
+        <p class="desc">The frame round every page is a box of clay on pale card: the big number is rolled coils in the colours of the clay you hold, ATTACK is a red stick a wire slices, the menu is three sticks, and a coil of clay runs round each page&#x27;s picture.</p>
+        <a class="btn" href="https://claude.ai/artifact/AuPSPvqVd3L1TykMcWDEvW">Play version 52</a>
+      </div>
+    </section>
+    <section class="card" id="v51">
+      <div class="shots"><a href="https://claude.ai/artifact/1tJVtgkosQedF1UWW1U4hn"><img src="screenshots/v51.jpg" alt="Version 51 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 51</div>
+        <div class="date">11 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/643687f"><code>643687f</code></a></div>
+        <p class="desc">Every attacker pays a bland grey or brown clay, and the inside of a cut animal is that same clay. The lion used to pay gold, the crocodile green.</p>
+        <a class="btn" href="https://claude.ai/artifact/1tJVtgkosQedF1UWW1U4hn">Play version 51</a>
+      </div>
+    </section>
+    <section class="card" id="v50">
+      <div class="shots"><a href="https://claude.ai/artifact/FCTPpc7cG3Y7vCtKqw9MYr"><img src="screenshots/v50.jpg" alt="Version 50 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 50</div>
+        <div class="date">11 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/cdd91a1"><code>cdd91a1</code></a></div>
+        <p class="desc">The Village page is the clay village: each weapon&#x27;s place has its villager, its pile and a tag that buys. The heap is round lumps. Four more attackers (lynx, stag, wolverine, great owl), nineteen in all. Every attacker is cut open, the hominids too. Merged from the clay figure chat&#x27;s second branch.</p>
+        <a class="btn" href="https://claude.ai/artifact/FCTPpc7cG3Y7vCtKqw9MYr">Play version 50</a>
+      </div>
+    </section>
+    <section class="card" id="v49">
+      <div class="shots"><a href="https://claude.ai/artifact/AiSqivmmxG315FsPaSHmSK"><img src="screenshots/v49.jpg" alt="Version 49 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 49</div>
+        <div class="date">11 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/a61dcd8"><code>a61dcd8</code></a></div>
+        <p class="desc">The menu button of the page showing keeps its dark label after a tap. It used to turn nearly white on sand until something else was pressed.</p>
+        <a class="btn" href="https://claude.ai/artifact/AiSqivmmxG315FsPaSHmSK">Play version 49</a>
+      </div>
+    </section>
+    <section class="card" id="v48">
+      <div class="shots"><a href="https://claude.ai/artifact/CNdsRPayfTqR1aTrUwueSY"><img src="screenshots/v48.jpg" alt="Version 48 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 48</div>
+        <div class="date">11 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/2b9e34e"><code>2b9e34e</code></a></div>
+        <p class="desc">A bestiary on the Fight page: a button that says how many kinds of attacker have been met, and a panel with a slot for each of the fifteen. A dark shape until met; then its picture, name, count flattened, the clay it pays, and its call on a tap.</p>
+        <a class="btn" href="https://claude.ai/artifact/CNdsRPayfTqR1aTrUwueSY">Play version 48</a>
+      </div>
+    </section>
+    <section class="card" id="v47">
+      <div class="shots"><a href="https://claude.ai/artifact/6r95K5qKsNeHPH3yC1mwHg"><img src="screenshots/v47.jpg" alt="Version 47 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 47</div>
+        <div class="date">11 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/320e2b7"><code>320e2b7</code></a></div>
+        <p class="desc">Four new attackers of Matt&#x27;s come first, before the hyena: wolf, boar, bear and aurochs. Fifteen attackers in all. Merged from the clay figure chat&#x27;s branch. The four have no call yet.</p>
+        <a class="btn" href="https://claude.ai/artifact/6r95K5qKsNeHPH3yC1mwHg">Play version 47</a>
+      </div>
+    </section>
+    <section class="card" id="v46">
+      <div class="shots"><a href="https://claude.ai/artifact/9ayeupsqMjWK1LoNPPz2Em"><img src="screenshots/v46.jpg" alt="Version 46 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 46</div>
+        <div class="date">11 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/8496b1c"><code>8496b1c</code></a></div>
+        <p class="desc">A flattened animal is cut open: its top slides off and the clay inside shows, in the colour of clay it pays. The three hominids are still squashed flat.</p>
+        <a class="btn" href="https://claude.ai/artifact/9ayeupsqMjWK1LoNPPz2Em">Play version 46</a>
+      </div>
+    </section>
+    <section class="card" id="v45">
+      <div class="shots"><a href="https://claude.ai/artifact/B6suJan9E2qB8tvwLKFMoG"><img src="screenshots/v45.jpg" alt="Version 45 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 45</div>
+        <div class="date">11 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/1320557"><code>1320557</code></a></div>
+        <p class="desc">The clay pictures take a fifth of the room: the game&#x27;s data file is 3.8 MB where it was 19, and at most three weapons&#x27; villager pictures are in memory at once. Nothing is meant to look different.</p>
+        <a class="btn" href="https://claude.ai/artifact/B6suJan9E2qB8tvwLKFMoG">Play version 45</a>
+      </div>
+    </section>
+    <section class="card" id="v44">
+      <div class="shots"><a href="https://claude.ai/artifact/W49dtYy38du44XNuQyYyco"><img src="screenshots/v44.jpg" alt="Version 44 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 44</div>
+        <div class="date">11 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/70215b2"><code>70215b2</code></a></div>
+        <p class="desc">The Fight page is 2D clay: three villagers up close made of stop-motion frames, and Matt&#x27;s eleven attackers. Merged from the stick figure design chat&#x27;s side branch.</p>
+        <a class="btn" href="https://claude.ai/artifact/W49dtYy38du44XNuQyYyco">Play version 44</a>
+      </div>
+    </section>
+    <section class="card" id="v43">
+      <div class="shots"><a href="https://claude.ai/artifact/Hy8P6U5tATBtysAzFRSXze"><img src="screenshots/v43.jpg" alt="Version 43 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 43</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/1a2986f"><code>1a2986f</code></a></div>
+        <p class="desc">Nothing to see: the rules gained the way in for clay a player pays for, with nothing behind it. It plays exactly as version 42.</p>
+        <a class="btn" href="https://claude.ai/artifact/Hy8P6U5tATBtysAzFRSXze">Play version 43</a>
+      </div>
+    </section>
+    <section class="card" id="v42">
+      <div class="shots"><a href="https://claude.ai/artifact/KvCwqn3wpzDSya7fRTfstV"><img src="screenshots/v42.jpg" alt="Version 42 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 42</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/a85306e"><code>a85306e</code></a></div>
+        <p class="desc">The village earns while you are away: half of what it earns open, for at most 8 hours. A line says what it earned when you come back, and the admin bar has Away 1h to try it.</p>
+        <a class="btn" href="https://claude.ai/artifact/KvCwqn3wpzDSya7fRTfstV">Play version 42</a>
+      </div>
+    </section>
+    <section class="card" id="v41">
+      <div class="shots"><a href="https://claude.ai/artifact/Se55Gv23kc4EBn4GAbxdB5"><img src="screenshots/v41.jpg" alt="Version 41 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 41</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/694aa59"><code>694aa59</code></a></div>
+        <p class="desc">Each sound is aimed at its beat: a weapon&#x27;s sound is asked for a little early and started part-way through silence at the front of its file, so it lands on the beat and not on the frame after it.</p>
+        <a class="btn" href="https://claude.ai/artifact/Se55Gv23kc4EBn4GAbxdB5">Play version 41</a>
+      </div>
+    </section>
+    <section class="card" id="v40">
+      <div class="shots"><a href="https://claude.ai/artifact/MDzu4fdsAheu7deZL4TLj2"><img src="screenshots/v40.jpg" alt="Version 40 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 40</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/495fb97"><code>495fb97</code></a></div>
+        <p class="desc">The beat goes by the phone&#x27;s own clock: it no longer falls behind after a slow frame, and a gap of more than a second counts as the game being away, with nothing earned.</p>
+        <a class="btn" href="https://claude.ai/artifact/MDzu4fdsAheu7deZL4TLj2">Play version 40</a>
+      </div>
+    </section>
+    <section class="card" id="v39">
+      <div class="shots"><a href="https://claude.ai/artifact/93UGCM5faEKWabPTsdiFBF"><img src="screenshots/v39.jpg" alt="Version 39 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 39</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/652f687"><code>652f687</code></a></div>
+        <p class="desc">The other sounds come down with the weapons: ATTACK, the purchase sound, the splat and the animal calls are 6 dB quieter, so they sit where they did against the weapons and cannot crackle on top of a full village.</p>
+        <a class="btn" href="https://claude.ai/artifact/93UGCM5faEKWabPTsdiFBF">Play version 39</a>
+      </div>
+    </section>
+    <section class="card" id="v38">
+      <div class="shots"><a href="https://claude.ai/artifact/1TLEsBfSYUEVKgM2fEUDoo"><img src="screenshots/v38.jpg" alt="Version 38 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 38</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/c3d618b"><code>c3d618b</code></a></div>
+        <p class="desc">The song gets its foundations: the rock and musket can be heard on a phone, every weapon is 6 dB quieter so a full village cannot crackle, each weapon&#x27;s note lives in the balance file, and Time beat on the admin bar measures how evenly the sounds come.</p>
+        <a class="btn" href="https://claude.ai/artifact/1TLEsBfSYUEVKgM2fEUDoo">Play version 38</a>
+      </div>
+    </section>
+    <section class="card" id="v37">
+      <div class="shots"><a href="https://claude.ai/artifact/K1PiRSmQFmaMxwtRJsdjJn"><img src="screenshots/v37.jpg" alt="Version 37 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 37</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/36065d1"><code>36065d1</code></a></div>
+        <p class="desc">The villager is a crooked stick, and the forest scenery is joined into one piece of clay per colour so there is less to draw.</p>
+        <a class="btn" href="https://claude.ai/artifact/K1PiRSmQFmaMxwtRJsdjJn">Play version 37</a>
+      </div>
+    </section>
+    <section class="card" id="v36">
+      <div class="shots"><a href="https://claude.ai/artifact/QEzPuN7QmQpeza1cgep7C9"><img src="screenshots/v36.jpg" alt="Version 36 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 36</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/2ad085e"><code>2ad085e</code></a></div>
+        <p class="desc">A tower of clay: past 280 clay the pile stacks into a tower, capped at 1000, the view moves to fit it, and a flattened attacker&#x27;s clay flies to the heap.</p>
+        <a class="btn" href="https://claude.ai/artifact/QEzPuN7QmQpeza1cgep7C9">Play version 36</a>
+      </div>
+    </section>
+    <section class="card" id="v35">
+      <div class="shots"><a href="https://claude.ai/artifact/1ViUANjWZjnJThtqebu7Re"><img src="screenshots/v35.jpg" alt="Version 35 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 35</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/7647f64"><code>7647f64</code></a></div>
+        <p class="desc">A forest and a palisade: the fight is on a forest floor with dark firs round it and a wall of pointed logs behind the villagers.</p>
+        <a class="btn" href="https://claude.ai/artifact/1ViUANjWZjnJThtqebu7Re">Play version 35</a>
+      </div>
+    </section>
+    <section class="card" id="v34">
+      <div class="shots"><a href="https://claude.ai/artifact/EDrSxQLJRGGyY9JHLHvYbx"><img src="screenshots/v34.jpg" alt="Version 34 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 34</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/cf2838b"><code>cf2838b</code></a></div>
+        <p class="desc">Ring mouth on the black villager, no huts, and clay that adds up: weapon ticks earn plain clay, ATTACK earns the attacker&#x27;s colour, a flattened attacker pays out clay of its own colour, and one lump in the pile is 10 clay.</p>
+        <a class="btn" href="https://claude.ai/artifact/EDrSxQLJRGGyY9JHLHvYbx">Play version 34</a>
+      </div>
+    </section>
+    <section class="card" id="v33">
+      <div class="shots"><a href="https://claude.ai/artifact/PeNEJKY9EzyzpwSMr7XPeW"><img src="screenshots/v33.jpg" alt="Version 33 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 33</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/e14483a"><code>e14483a</code></a></div>
+        <p class="desc">Big round eyes with pupils and a wide open mouth on the villager. Eight rough face examples to choose from are in docs/reference/face_options.png.</p>
+        <a class="btn" href="https://claude.ai/artifact/PeNEJKY9EzyzpwSMr7XPeW">Play version 33</a>
+      </div>
+    </section>
+    <section class="card" id="v32">
+      <div class="shots"><a href="https://claude.ai/artifact/3uCSCdWWr88ketuqwP11s5"><img src="screenshots/v32.jpg" alt="Version 32 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 32</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/5cd1e0f"><code>5cd1e0f</code></a></div>
+        <p class="desc">The villager is a tall thin stick on wiry limbs, a fifth taller than before, and black clay catches the light so a crowd is not one blob.</p>
+        <a class="btn" href="https://claude.ai/artifact/3uCSCdWWr88ketuqwP11s5">Play version 32</a>
+      </div>
+    </section>
+    <section class="card" id="v31">
+      <div class="shots"><a href="https://claude.ai/artifact/LivG5yRkdcN1zf3NWNwjPg"><img src="screenshots/v31.jpg" alt="Version 31 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 31</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/c94984e"><code>c94984e</code></a></div>
+        <p class="desc">Coloured clay. Clay is the colour of whatever was attacking when it was earned, a weapon is the colour of the clay it was bought with, and the heap beside the fight is the clay you hold.</p>
+        <a class="btn" href="https://claude.ai/artifact/LivG5yRkdcN1zf3NWNwjPg">Play version 31</a>
+      </div>
+    </section>
+    <section class="card" id="v30">
+      <div class="shots"><a href="https://claude.ai/artifact/KvFGMMAxoLcKq9uMzqC5Rm"><img src="screenshots/v30.jpg" alt="Version 30 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 30</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/6c6c4b1"><code>6c6c4b1</code></a></div>
+        <p class="desc">The villager from your drawing. Every villager is now one tall tube of black clay with white eyes and a ring mouth, shaped from the sketch. There is no chief, and any villager can carry any weapon you have bought.</p>
+        <a class="btn" href="https://claude.ai/artifact/KvFGMMAxoLcKq9uMzqC5Rm">Play version 30</a>
+      </div>
+    </section>
+    <section class="card" id="v29">
+      <div class="shots"><a href="https://claude.ai/artifact/4DBaMuZduyftXsNMP5DEFn"><img src="screenshots/v29.jpg" alt="Version 29 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 29</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/b34ec2f"><code>b34ec2f</code></a></div>
+        <p class="desc">Three pages and the new name. A menu under ATTACK moves between Village, Fight and Weapons. The village page lays each weapon in its own place on the ground and grows as weapon types are bought. The game is now React or Attack 2.</p>
+        <a class="btn" href="https://claude.ai/artifact/4DBaMuZduyftXsNMP5DEFn">Play version 29</a>
+      </div>
+    </section>
+    <section class="card" id="v28">
+      <div class="shots"><a href="https://claude.ai/artifact/2grBrZfJs8mt6Fr2LvWWag"><img src="screenshots/v28.jpg" alt="Version 28 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 28</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/64b3904"><code>64b3904</code></a></div>
+        <p class="desc">Tap a villager to change its weapon. It takes the next weapon you have bought, and the villager who had that one takes its weapon in exchange. Tapping no longer changes how a villager looks.</p>
+        <a class="btn" href="https://claude.ai/artifact/2grBrZfJs8mt6Fr2LvWWag">Play version 28</a>
+      </div>
+    </section>
+    <section class="card" id="v27">
+      <div class="shots"><a href="https://claude.ai/artifact/MJ2wfNPGSLQYu9ebh25fhq"><img src="screenshots/v27.jpg" alt="Version 27 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 27</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/85dd4b7"><code>85dd4b7</code></a></div>
+        <p class="desc">A fault fixed. Buying the first of a weapon and then starting over left the button saying a new villager had come when nobody was there.</p>
+        <a class="btn" href="https://claude.ai/artifact/MJ2wfNPGSLQYu9ebh25fhq">Play version 27</a>
+      </div>
+    </section>
+    <section class="card" id="v26">
+      <div class="shots"><a href="https://claude.ai/artifact/GvyxrmHKwDLxim7yvBymLx"><img src="screenshots/v26.jpg" alt="Version 26 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 26</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/7a31103"><code>7a31103</code></a></div>
+        <p class="desc">An animal that breathes, and a number that does not cover the words. Attackers stand a little taller and back while they wait to lunge, and the number floating off a shop row starts beside the weapon&#x27;s name.</p>
+        <a class="btn" href="https://claude.ai/artifact/GvyxrmHKwDLxim7yvBymLx">Play version 26</a>
+      </div>
+    </section>
+    <section class="card" id="v25">
+      <div class="shots"><a href="https://claude.ai/artifact/QqTqCq9dRokKov85RyZchK"><img src="screenshots/v25.jpg" alt="Version 25 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 25</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/f648d5e"><code>f648d5e</code></a></div>
+        <p class="desc">The build says which version it is. The admin bar at the bottom of a play-test build reads &quot;Admin v25&quot;, so a note can say which version it is about.</p>
+        <a class="btn" href="https://claude.ai/artifact/QqTqCq9dRokKov85RyZchK">Play version 25</a>
+      </div>
+    </section>
+    <section class="card" id="v24">
+      <div class="shots"><a href="https://claude.ai/artifact/AYfLHRiYPaR2nmE5E8ToVk"><img src="screenshots/v24.jpg" alt="Version 24 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 24</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/02088f6"><code>02088f6</code></a></div>
+        <p class="desc">The blow that flattens an animal thumps the table: the whole village picture jolts down, bounces and settles in a quarter of a second.</p>
+        <a class="btn" href="https://claude.ai/artifact/AYfLHRiYPaR2nmE5E8ToVk">Play version 24</a>
+      </div>
+    </section>
+    <section class="card" id="v23">
+      <div class="shots"><a href="https://claude.ai/artifact/F4TWVS1uQLe7R5r7WQ8vEE"><img src="screenshots/v23.jpg" alt="Version 23 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 23</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/c72c439"><code>c72c439</code></a></div>
+        <p class="desc">Three small touches in the village. A villager you have not seen before jumps to say hello, the hint about tapping villagers goes once you have done it, and the heap of clay no longer has a hole in the middle.</p>
+        <a class="btn" href="https://claude.ai/artifact/F4TWVS1uQLe7R5r7WQ8vEE">Play version 23</a>
+      </div>
+    </section>
+    <section class="card" id="v22">
+      <div class="shots"><a href="https://claude.ai/artifact/JmgtMXehSjSxYYxQQQkVTV"><img src="screenshots/v22.jpg" alt="Version 22 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 22</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/380489b"><code>380489b</code></a></div>
+        <p class="desc">News from the village. Buying the first of a weapon brings a villager, and the button now says so, &quot;A new villager has come. See the village&quot;, until you go and look.</p>
+        <a class="btn" href="https://claude.ai/artifact/JmgtMXehSjSxYYxQQQkVTV">Play version 22</a>
+      </div>
+    </section>
+    <section class="card" id="v21">
+      <div class="shots"><a href="https://claude.ai/artifact/4aRXSpkRbMRewhFibZLYnd"><img src="screenshots/v21.jpg" alt="Version 21 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 21</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/5bf1674"><code>5bf1674</code></a></div>
+        <p class="desc">The first attackers that are not animals. After the elephant come three archaic hominids: an Australopith, a Floresiensis and a Denisovan, stooped and heavy-browed, each with its own call and its own colour of clay.</p>
+        <a class="btn" href="https://claude.ai/artifact/4aRXSpkRbMRewhFibZLYnd">Play version 21</a>
+      </div>
+    </section>
+    <section class="card" id="v20">
+      <div class="shots"><a href="https://claude.ai/artifact/8kNPv2K5Kg9pjhQ2h1JEUv"><img src="screenshots/v20.jpg" alt="Version 20 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 20</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/cd09e08"><code>cd09e08</code></a></div>
+        <p class="desc">Guns are fired and bows are drawn. The crossbow, musket, handgun and rifle are levelled at the animal and kick back when they fire, and the bow is drawn and loosed. Before, every weapon was swung overhead.</p>
+        <a class="btn" href="https://claude.ai/artifact/8kNPv2K5Kg9pjhQ2h1JEUv">Play version 20</a>
+      </div>
+    </section>
+    <section class="card" id="v19">
+      <div class="shots"><a href="https://claude.ai/artifact/LdjUvzNrYMjSnUALUaLuAQ"><img src="screenshots/v19.jpg" alt="Version 19 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 19</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/8eb5ad1"><code>8eb5ad1</code></a></div>
+        <p class="desc">See how close you are. A Buy box you cannot afford yet has a bar along its bottom that fills with green as your clay climbs towards the price.</p>
+        <a class="btn" href="https://claude.ai/artifact/LdjUvzNrYMjSnUALUaLuAQ">Play version 19</a>
+      </div>
+    </section>
+    <section class="card" id="v18">
+      <div class="shots"><a href="https://claude.ai/artifact/WEo8cNFADAWfb5sbgQUTYE"><img src="screenshots/v18.jpg" alt="Version 18 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 18</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/4519205"><code>4519205</code></a></div>
+        <p class="desc">Animals wear down and stand back. An animal shrinks as its clay is knocked off and rocks on its feet when nearly beaten, and long animals like the elephant no longer stand on top of the chief.</p>
+        <a class="btn" href="https://claude.ai/artifact/WEo8cNFADAWfb5sbgQUTYE">Play version 18</a>
+      </div>
+    </section>
+    <section class="card" id="v17">
+      <div class="shots"><a href="https://claude.ai/artifact/3bE1sbMYh1NXMGsHZSN9fH"><img src="screenshots/v17.jpg" alt="Version 17 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 17</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/72bb260"><code>72bb260</code></a></div>
+        <p class="desc">The clay the animals leave. Each flattened animal adds a lump of its own colour to a heap in front of the fight, so the village shows how much it has been through.</p>
+        <a class="btn" href="https://claude.ai/artifact/3bE1sbMYh1NXMGsHZSN9fH">Play version 17</a>
+      </div>
+    </section>
+    <section class="card" id="v16">
+      <div class="shots"><a href="https://claude.ai/artifact/NXERX8c6WKgu9EWwgJGiPU"><img src="screenshots/v16.jpg" alt="Version 16 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 16</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/6c497f2"><code>6c497f2</code></a></div>
+        <p class="desc">The village cheers. When an animal is flattened every villager jumps with both arms in the air, weapon waved overhead, each starting a frame or two apart like a real crowd.</p>
+        <a class="btn" href="https://claude.ai/artifact/NXERX8c6WKgu9EWwgJGiPU">Play version 16</a>
+      </div>
+    </section>
+    <section class="card" id="v15">
+      <div class="shots"><a href="https://claude.ai/artifact/Lfhw1867LxnFAakenyXBSG"><img src="screenshots/v15.jpg" alt="Version 15 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 15</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/2ef29ab"><code>2ef29ab</code></a></div>
+        <p class="desc">See the beat. Each shop row draws its weapon&#x27;s rhythm as a strip of sixteen squares, with a marker that runs along in time and lights up when the weapon sounds.</p>
+        <a class="btn" href="https://claude.ai/artifact/Lfhw1867LxnFAakenyXBSG">Play version 15</a>
+      </div>
+    </section>
+    <section class="card" id="v14">
+      <div class="shots"><a href="https://claude.ai/artifact/UHrsJwNeafaQf6iukrU2qK"><img src="screenshots/v14.jpg" alt="Version 14 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 14</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/33a44ea"><code>33a44ea</code></a></div>
+        <p class="desc">A sound switch, and clay you can see. A small button at the top left turns the sound off and on and is remembered; a lump of raw clay sits beside the word clay.</p>
+        <a class="btn" href="https://claude.ai/artifact/UHrsJwNeafaQf6iukrU2qK">Play version 14</a>
+      </div>
+    </section>
+    <section class="card" id="v13">
+      <div class="shots"><a href="https://claude.ai/artifact/9sVzSYXMrbV7sLCHZZtETa"><img src="screenshots/v13.jpg" alt="Version 13 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 13</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/9fb52a1"><code>9fb52a1</code></a></div>
+        <p class="desc">Which one is me. The chief wears a crown of white clay points and stands a little taller, so the villager that strikes on ATTACK is easy to find. Tufts of grass dot the ground.</p>
+        <a class="btn" href="https://claude.ai/artifact/9sVzSYXMrbV7sLCHZZtETa">Play version 13</a>
+      </div>
+    </section>
+    <section class="card" id="v12">
+      <div class="shots"><a href="https://claude.ai/artifact/VYhbkfdyaPfBtKhvQ8hea3"><img src="screenshots/v12.jpg" alt="Version 12 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 12</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/0b084cd"><code>0b084cd</code></a></div>
+        <p class="desc">Flattening animals counts. The village shows how many have been flattened, saves it, and brings you back to the animal you left. More of a weapon throws a bigger lump of clay.</p>
+        <a class="btn" href="https://claude.ai/artifact/VYhbkfdyaPfBtKhvQ8hea3">Play version 12</a>
+      </div>
+    </section>
+    <section class="card" id="v11">
+      <div class="shots"><a href="https://claude.ai/artifact/XKt3zvcoKzeQhQydxaLK1z"><img src="screenshots/v11.jpg" alt="Version 11 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 11</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/acd760f"><code>acd760f</code></a></div>
+        <p class="desc">Change your villagers. Tap any villager in the village and it becomes a new one, with another clay colour, hair and proportions. The changes are saved.</p>
+        <a class="btn" href="https://claude.ai/artifact/XKt3zvcoKzeQhQydxaLK1z">Play version 11</a>
+      </div>
+    </section>
+    <section class="card" id="v10">
+      <div class="shots"><a href="https://claude.ai/artifact/ESrU5ibyVt8miErqCU6QME"><img src="screenshots/v10.jpg" alt="Version 10 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 10</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/d171500"><code>d171500</code></a></div>
+        <p class="desc">The village is a place, and more animals come. Clay huts, acacia trees and rocks stand round the villagers; a buffalo, a leopard and a giraffe join the attackers.</p>
+        <a class="btn" href="https://claude.ai/artifact/ESrU5ibyVt8miErqCU6QME">Play version 10</a>
+      </div>
+    </section>
+    <section class="card" id="v9">
+      <div class="shots"><a href="https://claude.ai/artifact/3yqxcMwUBnJnCEJPHncdV6"><img src="screenshots/v9.jpg" alt="Version 9 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 9</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/4023582"><code>4023582</code></a></div>
+        <p class="desc">ATTACK and Buy feel like something. Clay floats off ATTACK and the big number jumps; buying has a sound and makes the pile hop. Long numbers no longer push the shop wider than the phone.</p>
+        <a class="btn" href="https://claude.ai/artifact/3yqxcMwUBnJnCEJPHncdV6">Play version 9</a>
+      </div>
+    </section>
+    <section class="card" id="v8">
+      <div class="shots"><a href="https://claude.ai/artifact/YMUmuNDcFsa35c1G6to6Vh"><img src="screenshots/v8.jpg" alt="Version 8 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 8</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/1987fb0"><code>1987fb0</code></a></div>
+        <p class="desc">Weapons you can tell apart and animals you can hear. The crossbow, musket and rifle were reshaped; each animal makes its call as it arrives and there is a splat when one is flattened.</p>
+        <a class="btn" href="https://claude.ai/artifact/YMUmuNDcFsa35c1G6to6Vh">Play version 8</a>
+      </div>
+    </section>
+    <section class="card" id="v7">
+      <div class="shots"><a href="https://claude.ai/artifact/97DG6YP3wmPdpmwqSZmZ28"><img src="screenshots/v7.jpg" alt="Version 7 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 7</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/b77cbe2"><code>b77cbe2</code></a></div>
+        <p class="desc">The village is a fight. The animal lunges and villagers rear back, its name and a bar of its clay show at the top, and it bursts into lumps when flattened.</p>
+        <a class="btn" href="https://claude.ai/artifact/97DG6YP3wmPdpmwqSZmZ28">Play version 7</a>
+      </div>
+    </section>
+    <section class="card" id="v6">
+      <div class="shots"><a href="https://claude.ai/artifact/XySDrXXHwCPFkHWhBsNd9j"><img src="screenshots/v6.jpg" alt="Version 6 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 6</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/c058156"><code>c058156</code></a></div>
+        <p class="desc">The village up close. The camera stands only as far back as it needs to, each strike flings a lump of clay at the animal, and the clay earned floats up over the villager who earned it.</p>
+        <a class="btn" href="https://claude.ai/artifact/XySDrXXHwCPFkHWhBsNd9j">Play version 6</a>
+      </div>
+    </section>
+    <section class="card" id="v5">
+      <div class="shots"><a href="https://claude.ai/artifact/HXUTBFRSw2aWVEcmWi2n91"><img src="screenshots/v5.jpg" alt="Version 5 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 5</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/9654894"><code>9654894</code></a></div>
+        <p class="desc">Animals attack the village. A clay animal walks in, the villagers face it in a wedge, every strike makes it flinch and shed clay, and enough strikes squash it flat before the next one comes.</p>
+        <a class="btn" href="https://claude.ai/artifact/HXUTBFRSw2aWVEcmWi2n91">Play version 5</a>
+      </div>
+    </section>
+    <section class="card" id="v4">
+      <div class="shots"><a href="https://claude.ai/artifact/TPowmXWmsWFfV5fFBzDTna"><img src="screenshots/v4.jpg" alt="Version 4 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 4</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/ae0d79c"><code>ae0d79c</code></a></div>
+        <p class="desc">A pile of clay weapons beside each shop row. It grows as you buy, shows the count, and hops each time that weapon defends.</p>
+        <a class="btn" href="https://claude.ai/artifact/TPowmXWmsWFfV5fFBzDTna">Play version 4</a>
+      </div>
+    </section>
+    <section class="card" id="v3">
+      <div class="shots"><a href="https://claude.ai/artifact/6RXv3V9dvFH6K7iyGUhSp3"><img src="screenshots/v3.jpg" alt="Version 3 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 3</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/eccfe33"><code>eccfe33</code></a></div>
+        <p class="desc">A village screen. A button under ATTACK swaps the shop for clay villagers: the chief strikes when you press ATTACK, and each kind of weapon you own brings a villager who carries it and strikes on its beat.</p>
+        <a class="btn" href="https://claude.ai/artifact/6RXv3V9dvFH6K7iyGUhSp3">Play version 3</a>
+      </div>
+    </section>
+    <section class="card" id="v2">
+      <div class="shots"><a href="https://claude.ai/artifact/CV5UupsbDAVcNP94EN5Yqw"><img src="screenshots/v2.jpg" alt="Version 2 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 2</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/74edd18"><code>74edd18</code></a></div>
+        <p class="desc">Kills became clay. Only the name changed: every price and rate is the same, and an old save&#x27;s kills carry over as clay.</p>
+        <a class="btn" href="https://claude.ai/artifact/CV5UupsbDAVcNP94EN5Yqw">Play version 2</a>
+      </div>
+    </section>
+    <section class="card" id="v1">
+      <div class="shots"><a href="https://claude.ai/artifact/AJ3XooJFSJfzzghq5sd2kw"><img src="screenshots/v1.jpg" alt="Version 1 main screen" loading="lazy"></a></div>
+      <div class="info">
+        <div class="ver">Version 1</div>
+        <div class="date">10 November 2026 &middot; <a class="code" href="https://github.com/mbrooks93/Rea-Att/tree/4879a30"><code>4879a30</code></a></div>
+        <p class="desc">The game as it stood before the clay work: ATTACK, ten weapons from stick to rifle defending on the beat with sound, kills as the number, the savanna pixel look.</p>
+        <a class="btn" href="https://claude.ai/artifact/AJ3XooJFSJfzzghq5sd2kw">Play version 1</a>
       </div>
     </section>
 
-    <section class="card">
-      <div class="shots">
-        <a href="v67-main/"><img src="v67-main/preview.jpg" alt="Version 67 main thread"></a>
-      </div>
-      <div class="info">
-        <div class="ver">Version 67 — Main chat thread (origin/main)</div>
-        <div class="date">29 November 2026</div>
-        <p class="desc">Latest build from the main chat thread (<code>2bc372d</code> / <code>b7a2eb9</code>): a pot is made empty and fills with water in 2 minutes, one at a time, even while you are away.</p>
-        <a class="btn" href="v67-main/">Play v67 (main thread)</a>
-      </div>
-    </section>
+    <p class="side-note">
+      Verification &amp; branch builds kept intact:
+      <a href="v68-fc54aab-store/">Store-Gate Release Mode check (<code>fc54aab</code>, Admin hidden)</a> &middot;
+      <a href="v67/">Parallel-water prototype (<code>v67</code> branch)</a>.
+    </p>
   </main>
 </body>
 </html>
