@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>React or Attack 2 — Overnight Clay Bonanza Playtest Hub</title>
+  <style>
+    :root {
+      --parchment: #f3e7cf;
+      --parchment-deep: #ead9ba;
+      --oak-light: #d69c5c;
+      --oak-mid: #b37338;
+      --oak-frame: #8b5324;
+      --oak-dark: #5c3313;
+      --ink: #261308;
+      --ink-soft: #54321a;
+      --terra: #c9562b;
+      --terra-dark: #8e3514;
+      --sage: #4a7846;
+      --sage-dark: #2f522d;
+      --amber: #d99124;
+      --amber-dark: #975c0d;
+      --cream: #fff9eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #e9d7b7 0%, #dec69d 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.38;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px 12px 32px;
+    }
+
+    /* Pegged Honey-Oak Hero Header */
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, var(--oak-light) 0%, var(--oak-mid) 100%);
+      border: 4px solid var(--oak-dark);
+      border-radius: 20px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 6px 0 var(--oak-dark), 0 10px 20px rgba(38, 19, 8, 0.22);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .peg {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--oak-dark);
+      box-shadow: inset 1px 1px 0 rgba(255, 245, 220, 0.28);
+    }
+    .peg.tl { top: 8px; left: 8px; }
+    .peg.tr { top: 8px; right: 8px; }
+    .peg.bl { bottom: 8px; left: 8px; }
+    .peg.br { bottom: 8px; right: 8px; }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .studio-kicker {
+      display: inline-block;
+      background: var(--parchment);
+      color: var(--ink);
+      border: 2px solid var(--oak-dark);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .full-game-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--sage);
+      color: var(--cream);
+      border: 2px solid var(--sage-dark);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 2px 0 var(--sage-dark);
+    }
+    .full-game-pill:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--sage-dark); }
+
+    .hero h1 {
+      margin: 4px 0 4px;
+      font-size: 22px;
+      line-height: 1.15;
+      font-weight: 900;
+      color: var(--cream);
+      text-shadow: 0 2px 0 var(--oak-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff3da;
+      text-shadow: 0 1px 0 rgba(38, 19, 8, 0.45);
+    }
+
+    /* Quick Category Filter Pills */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 12px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      flex: 0 0 auto;
+      appearance: none;
+      background: var(--parchment);
+      color: var(--ink);
+      border: 2.5px solid var(--oak-frame);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--oak-frame);
+      transition: transform 0.08s ease;
+    }
+    .filter-btn.active {
+      background: var(--terra);
+      color: var(--cream);
+      border-color: var(--terra-dark);
+      box-shadow: 0 3px 0 var(--terra-dark);
+    }
+    .filter-btn:active { transform: translateY(2px); }
+
+    /* Responsive Card Grid (1-col phone, 2-col tablet/desktop) */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 680px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+      .hero h1 { font-size: 26px; }
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--parchment);
+      border: 3.5px solid var(--oak-frame);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 5px 0 var(--oak-dark), 0 8px 18px rgba(38, 19, 8, 0.14);
+      transition: transform 0.1s ease;
+    }
+    .card.hidden { display: none; }
+
+    .thumb-wrap {
+      position: relative;
+      display: block;
+      background: #2b180b;
+      border-bottom: 3.5px solid var(--oak-frame);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--cream);
+      border: 2px solid rgba(38, 19, 8, 0.65);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+    .badge.terra { background: var(--terra); }
+    .badge.sage  { background: var(--sage); }
+    .badge.amber { background: #c27814; }
+    .badge.plum  { background: #7f4478; }
+
+    .num-stamp {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--parchment);
+      color: var(--ink);
+      border: 2px solid var(--oak-dark);
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-body {
+      padding: 12px 13px 13px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      margin: 0 0 5px;
+      font-size: 17px;
+      line-height: 1.2;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .card-desc {
+      margin: 0 0 12px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--ink-soft);
+      flex: 1;
+    }
+
+    .play-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      color: var(--cream);
+      background: var(--terra);
+      border: 2.5px solid var(--terra-dark);
+      box-shadow: 0 4px 0 var(--terra-dark);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .play-btn.sage {
+      background: var(--sage);
+      border-color: var(--sage-dark);
+      box-shadow: 0 4px 0 var(--sage-dark);
+    }
+    .play-btn.amber {
+      background: var(--amber);
+      color: var(--ink);
+      border-color: var(--amber-dark);
+      box-shadow: 0 4px 0 var(--amber-dark);
+    }
+    .play-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--oak-dark);
+    }
+
+    /* Earlier Studio Playgrounds Footer Shelf */
+    .earlier-shelf {
+      margin-top: 20px;
+      background: var(--parchment-deep);
+      border: 3.5px solid var(--oak-frame);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 5px 0 var(--oak-dark);
+    }
+
+    .shelf-title {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--oak-dark);
+    }
+
+    .earlier-links {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 560px) {
+      .earlier-links {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .mini-link {
+      display: flex;
+      flex-direction: column;
+      background: var(--parchment);
+      border: 2.5px solid var(--oak-frame);
+      border-radius: 12px;
+      padding: 9px 11px;
+      text-decoration: none;
+      color: var(--ink);
+      box-shadow: 0 3px 0 var(--oak-frame);
+    }
+    .mini-link strong { font-size: 13px; font-weight: 800; }
+    .mini-link span   { font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
+    .mini-link:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--oak-frame); }
+
+    .back-full-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 11px 14px;
+      background: linear-gradient(180deg, var(--oak-light) 0%, var(--oak-mid) 100%);
+      color: var(--cream);
+      border: 3px solid var(--oak-dark);
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+      text-shadow: 0 1px 0 var(--oak-dark);
+      box-shadow: 0 4px 0 var(--oak-dark);
+    }
+    .back-full-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--oak-dark); }
+
+    .foot-note {
+      margin: 12px 0 0;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <span class="peg tl" aria-hidden="true"></span>
+      <span class="peg tr" aria-hidden="true"></span>
+      <span class="peg bl" aria-hidden="true"></span>
+      <span class="peg br" aria-hidden="true"></span>
+      <div class="hero-top">
+        <span class="studio-kicker">React or Attack 2 · Overnight Lab</span>
+        <a class="full-game-pill" href="../">Full Game (v128) &rarr;</a>
+      </div>
+      <h1>Overnight Clay Bonanza Hub</h1>
+      <p>8 brand-new interactive Godot 4.7.2 phone toys — all WebGL2 verified (0 errors). Tap any card to play live.</p>
+    </header>
+
+    <nav class="filter-bar" aria-label="Filter prototypes">
+      <button class="filter-btn active" type="button" data-filter="all">All 8 Toys</button>
+      <button class="filter-btn" type="button" data-filter="earth">Quarry &amp; Wall (2)</button>
+      <button class="filter-btn" type="button" data-filter="combat">Fight &amp; Raids (2)</button>
+      <button class="filter-btn" type="button" data-filter="craft">Craft, Song &amp; Village (4)</button>
+    </nav>
+
+    <section class="grid" id="cards">
+      <article class="card" data-cat="earth">
+        <a class="thumb-wrap" href="../poc-quarry-spoon/">
+          <img src="thumbs/01_quarry_spoon.jpg" alt="Clay Spoon and Yin-Yang Earth Quarry R2 preview" width="480" height="270" loading="eager">
+          <span class="badge terra">NEW PIVOT · R2</span>
+          <span class="num-stamp">1</span>
+        </a>
+        <div class="card-body">
+          <h2 class="card-title">Clay Spoon &amp; Yin-Yang Earth Quarry (R2!)</h2>
+          <p class="card-desc">Scoop swirling yin-yang clay pockets with 4 Cycles 3D spoons (Wood &rarr; Obsidian), concave wet-clay craters, hourglass taffy pulls &amp; wet-clay SFX!</p>
+          <a class="play-btn" href="../poc-quarry-spoon/">Play Clay Spoon Quarry &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="earth">
+        <a class="thumb-wrap" href="../poc-endless-wall/">
+          <img src="thumbs/02_endless_wall.jpg" alt="Endless Per-Brick Patchwork Wall preview" width="480" height="270" loading="eager">
+          <span class="badge amber">OPTION C · LIVE</span>
+          <span class="num-stamp">2</span>
+        </a>
+        <div class="card-body">
+          <h2 class="card-title">Endless Per-Brick Patchwork Wall (Option C)</h2>
+          <p class="card-desc">Tap 10 clay brick colours + Gold Gild to lay exact per-brick colours via 256&times;1 LUT shader &amp; climb Lv 0 &rarr; 30+ into clouds with arched balconies!</p>
+          <a class="play-btn amber" href="../poc-endless-wall/">Play Endless Patchwork Wall &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="combat">
+        <a class="thumb-wrap" href="../poc-raid-expedition/">
+          <img src="thumbs/03_raid_expedition.jpg" alt="Raid Expeditions V2 preview" width="480" height="270" loading="lazy">
+          <span class="badge sage">41 CYCLES ASSETS</span>
+          <span class="num-stamp">3</span>
+        </a>
+        <div class="card-body">
+          <h2 class="card-title">Raid Expeditions V2 (41 Cycles Assets)</h2>
+          <p class="card-desc">Option A &amp; C stages, Watchtower Lv1&ndash;7, 4 Siege Engines (Fire-Pot Mortar!), #5/#7/#8 Mini-Events, Option 2 drops, Alpha Boss &amp; Fork Cards!</p>
+          <a class="play-btn sage" href="../poc-raid-expedition/">Play Raid Expeditions V2 &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="combat">
+        <a class="thumb-wrap" href="../poc-fight-clay-feel/">
+          <img src="thumbs/04_fight_clay_feel.jpg" alt="Fight Clay-Touching-Clay Impact and Splat preview" width="480" height="270" loading="lazy">
+          <span class="badge terra">NEW IDEA · SHADERS</span>
+          <span class="num-stamp">4</span>
+        </a>
+        <div class="card-body">
+          <h2 class="card-title">Fight Clay-Touching-Clay Impact &amp; Splat</h2>
+          <p class="card-desc">Directional Club dents, Axe wedge slices, cumulative &lt;40% HP cracks, Beat-4 gold shatter crits &amp; lethal clay pancake flatteners!</p>
+          <a class="play-btn" href="../poc-fight-clay-feel/">Play Fight Clay Impact &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="craft">
+        <a class="thumb-wrap" href="../poc-kiln-craft/">
+          <img src="thumbs/05_kiln_craft.jpg" alt="Kiln Brick-Baking and Geode Cracking preview" width="480" height="270" loading="lazy">
+          <span class="badge amber">NEW IDEA · 14 CYCLES</span>
+          <span class="num-stamp">5</span>
+        </a>
+        <div class="card-body">
+          <h2 class="card-title">Kiln Brick-Baking &amp; Geode Cracking</h2>
+          <p class="card-desc">Press wet clay inside a 2-layer oak mould, watch live GPU kiln-ember baking, pop STEAM QUENCH! &amp; crack Geodes into rare crystals!</p>
+          <a class="play-btn amber" href="../poc-kiln-craft/">Play Kiln Craft &amp; Geodes &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="craft">
+        <a class="thumb-wrap" href="../poc-song-horn/">
+          <img src="thumbs/06_song_horn.jpg" alt="Song Hut 120 BPM Clay Calling Horn preview" width="480" height="270" loading="lazy">
+          <span class="badge plum">NEW IDEA · AUDIO</span>
+          <span class="num-stamp">6</span>
+        </a>
+        <div class="card-body">
+          <h2 class="card-title">Song Hut 120 BPM Clay Calling Horn</h2>
+          <p class="card-desc">5 squishing C-pentatonic note stones, synthesized clay ocarina/drum audio, 3 dancing Singing Heroes &amp; 3-note Beast Summon shockwaves!</p>
+          <a class="play-btn" href="../poc-song-horn/">Play Song Hut Horn &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="craft">
+        <a class="thumb-wrap" href="../poc-clay-shelf/">
+          <img src="thumbs/07_clay_shelf.jpg" alt="Sculptor Balatro Clay Shelf preview" width="480" height="270" loading="lazy">
+          <span class="badge plum">NEW IDEA · AUDIO</span>
+          <span class="num-stamp">7</span>
+        </a>
+        <div class="card-body">
+          <h2 class="card-title">Sculptor's Balatro Clay Shelf</h2>
+          <p class="card-desc">Drag-and-drop clay sculptures onto Honey-Oak pedestals, dip in 6 live GPU mineral glazes &amp; fire 120 BPM Balatro chain cascades!</p>
+          <a class="play-btn amber" href="../poc-clay-shelf/">Play Sculptor's Clay Shelf &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="craft">
+        <a class="thumb-wrap" href="../poc-living-village/">
+          <img src="thumbs/08_living_village.jpg" alt="Living Savanna Village Atmosphere preview" width="480" height="270" loading="lazy">
+          <span class="badge sage">NEW IDEA · DIORAMA</span>
+          <span class="num-stamp">8</span>
+        </a>
+        <div class="card-body">
+          <h2 class="card-title">Living Savanna Village Atmosphere</h2>
+          <p class="card-desc">1&times;/2&times;/4&times; Spring Surge diagonal sunbeams, 10 FPS chimney clay smoke, 6 clickable hopping Clay Yard Pets &amp; Golden Hour Sunset!</p>
+          <a class="play-btn sage" href="../poc-living-village/">Play Living Village Diorama &rarr;</a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="earlier-shelf">
+      <h3 class="shelf-title">Earlier Studio Playgrounds</h3>
+      <div class="earlier-links">
+        <a class="mini-link" href="../poc-quarry-drill/">
+          <strong>Drill Clay-Contact R3</strong>
+          <span>Spiral/Chisel/Claw auger cuts</span>
+        </a>
+        <a class="mini-link" href="../poc-smashable-3d/">
+          <strong>3D Smashable Bosses</strong>
+          <span>Live 3D clay impact test</span>
+        </a>
+        <a class="mini-link" href="../poc-moldable-3d/">
+          <strong>3D Moldable Villager</strong>
+          <span>Interactive 3D clay sculpt</span>
+        </a>
+      </div>
+      <a class="back-full-btn" href="../">&larr; Back to Latest Full Game (v128)</a>
+      <p class="foot-note">Shared Godot 4.7.2 WebAssembly Engine · Bookmark this page on your phone for one-tap playtesting.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.card');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.filter;
+          buttons.forEach((b) => b.classList.toggle('active', b === btn));
+          cards.forEach((card) => {
+            const match = (cat === 'all') || (card.dataset.cat === cat);
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+    }());
+  </script>
+</body>
+</html>
